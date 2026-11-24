@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: 82e3014007f7c776b80232fcdd968207180ee9ea
+  commit_hash: 29716fd2f85002bdda4b13dbfa353b278ee51e5d
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -11891,6 +11891,7 @@ sections:
                 - name: "Nitsche"
                 - name: "Penalty"
                 - name: "Uzawa"
+                - name: "augmented"
                 - name: "lagrange"
                 - name: "penalty"
             - name: SYSTEM
@@ -52216,19 +52217,25 @@ sections:
                           maximum_exclusive: false
                     - name: restart_every
                       type: int
-                      description: "Increment for writing restart."
+                      description: "Increment for writing restart data; 0 writes none."
                       required: false
-                      default: 1
+                      default: 0
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 2147483647
+                          minimum_exclusive: false
+                          maximum_exclusive: false
                     - name: results_every
                       type: int
-                      description: "Increment for writing solution."
+                      description: "Increment for writing results; 0 writes none."
                       required: false
                       default: 1
                       validator:
                         range:
                           minimum: 0
                           maximum: 2147483647
-                          minimum_exclusive: true
+                          minimum_exclusive: false
                           maximum_exclusive: false
                     - name: linear_solver
                       type: int

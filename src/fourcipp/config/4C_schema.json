@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: 82e3014007f7c776b80232fcdd968207180ee9ea\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: 29716fd2f85002bdda4b13dbfa353b278ee51e5d\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -76489,6 +76489,7 @@
             "Nitsche",
             "Penalty",
             "Uzawa",
+            "augmented",
             "lagrange",
             "penalty"
           ]
@@ -425793,16 +425794,18 @@
             },
             "restart_every": {
               "title": "restart_every (int)",
-              "description": "Increment for writing restart.",
-              "default": 1,
-              "type": "integer"
+              "description": "Increment for writing restart data; 0 writes none.",
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
             },
             "results_every": {
               "title": "results_every (int)",
-              "description": "Increment for writing solution.",
+              "description": "Increment for writing results; 0 writes none.",
               "default": 1,
               "type": "integer",
-              "exclusiveMinimum": 0,
+              "minimum": 0,
               "maximum": 2147483647
             },
             "linear_solver": {
@@ -432996,5 +432999,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "82e3014007f7c776b80232fcdd968207180ee9ea"
+  "$id": "29716fd2f85002bdda4b13dbfa353b278ee51e5d"
 }
