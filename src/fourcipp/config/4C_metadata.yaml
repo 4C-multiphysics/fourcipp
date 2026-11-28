@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: 29716fd2f85002bdda4b13dbfa353b278ee51e5d
+  commit_hash: 85375f44a6016ed39516ba1d3c9f501e6ae02888
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -21188,6 +21188,64 @@ sections:
             choices:
               - name: "ale"
               - name: "structure"
+    - name: DESIGN STRUCTURE SURF CONDITIONS / PARTITIONING
+      type: list
+      description: Domain partitioning of structure field
+      required: false
+      spec:
+        type: all_of
+        specs:
+          - name: E
+            noneable: true
+            type: int
+            description: "ID of the condition. This ID refers to the respective topological entity of the condition. Not allowed if NODE_SET_NAME is given."
+            required: false
+            default: null
+          - name: ENTITY_TYPE
+            noneable: true
+            type: enum
+            description: "The type of entity that E refers to. Not allowed if NODE_SET_NAME is given."
+            required: false
+            default: null
+            choices:
+              - name: legacy_id
+              - name: node_set_id
+              - name: element_block_id
+          - name: NODE_SET_NAME
+            noneable: true
+            type: string
+            description: "This refers to the respective node set name in the external mesh file. Only allowed if neither ENTITY_TYPE nor E: ID is given."
+            required: false
+            default: null
+    - name: DESIGN STRUCTURE VOL CONDITIONS / PARTITIONING
+      type: list
+      description: Domain partitioning of structure field
+      required: false
+      spec:
+        type: all_of
+        specs:
+          - name: E
+            noneable: true
+            type: int
+            description: "ID of the condition. This ID refers to the respective topological entity of the condition. Not allowed if NODE_SET_NAME is given."
+            required: false
+            default: null
+          - name: ENTITY_TYPE
+            noneable: true
+            type: enum
+            description: "The type of entity that E refers to. Not allowed if NODE_SET_NAME is given."
+            required: false
+            default: null
+            choices:
+              - name: legacy_id
+              - name: node_set_id
+              - name: element_block_id
+          - name: NODE_SET_NAME
+            noneable: true
+            type: string
+            description: "This refers to the respective node set name in the external mesh file. Only allowed if neither ENTITY_TYPE nor E: ID is given."
+            required: false
+            default: null
     - name: DESIGN SURF 3D To REDUCED D FLOW COUPLING CONDITIONS
       type: list
       description: Artery 3D reduced D coupling condition

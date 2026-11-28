@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: 29716fd2f85002bdda4b13dbfa353b278ee51e5d\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: 85375f44a6016ed39516ba1d3c9f501e6ae02888\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -91966,6 +91966,94 @@
         "required": [
           "coupling_id"
         ]
+      }
+    },
+    "DESIGN STRUCTURE SURF CONDITIONS / PARTITIONING": {
+      "title": "DESIGN STRUCTURE SURF CONDITIONS / PARTITIONING (list)",
+      "description": "Domain partitioning of structure field",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "E": {
+            "title": "E (int)",
+            "description": "ID of the condition. This ID refers to the respective topological entity of the condition. Not allowed if NODE_SET_NAME is given.",
+            "default": null,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ENTITY_TYPE": {
+            "title": "ENTITY_TYPE (enum)",
+            "description": "The type of entity that E refers to. Not allowed if NODE_SET_NAME is given.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "legacy_id",
+              "node_set_id",
+              "element_block_id",
+              null
+            ]
+          },
+          "NODE_SET_NAME": {
+            "title": "NODE_SET_NAME (string)",
+            "description": "This refers to the respective node set name in the external mesh file. Only allowed if neither ENTITY_TYPE nor E: ID is given.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "DESIGN STRUCTURE VOL CONDITIONS / PARTITIONING": {
+      "title": "DESIGN STRUCTURE VOL CONDITIONS / PARTITIONING (list)",
+      "description": "Domain partitioning of structure field",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "E": {
+            "title": "E (int)",
+            "description": "ID of the condition. This ID refers to the respective topological entity of the condition. Not allowed if NODE_SET_NAME is given.",
+            "default": null,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ENTITY_TYPE": {
+            "title": "ENTITY_TYPE (enum)",
+            "description": "The type of entity that E refers to. Not allowed if NODE_SET_NAME is given.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "legacy_id",
+              "node_set_id",
+              "element_block_id",
+              null
+            ]
+          },
+          "NODE_SET_NAME": {
+            "title": "NODE_SET_NAME (string)",
+            "description": "This refers to the respective node set name in the external mesh file. Only allowed if neither ENTITY_TYPE nor E: ID is given.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
       }
     },
     "DESIGN SURF 3D To REDUCED D FLOW COUPLING CONDITIONS": {
@@ -432999,5 +433087,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "29716fd2f85002bdda4b13dbfa353b278ee51e5d"
+  "$id": "85375f44a6016ed39516ba1d3c9f501e6ae02888"
 }
