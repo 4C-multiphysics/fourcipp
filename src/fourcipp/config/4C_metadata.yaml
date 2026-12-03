@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: 037a8512654bca60d4aa2c16287e467918e23374
+  commit_hash: 62fa2462467e74323510ae56f0370e11a3a13725
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -49722,6 +49722,96 @@ sections:
                 - name: "or"
                 - name: "structure"
                 - name: "thermo"
+            - name: DIVERCONT
+              type: enum
+              description: "Action to be taken in case the nonlinear solver does not converge. If `adapt_step`, the time-step size is adapted according to the `time_step_control` settings. `ignore` ignores the non-convergence and continues anyway."
+              required: false
+              default: stop
+              choices:
+                - name: stop
+                - name: ignore
+                - name: adapt_step
+            - name: time_step_control
+              type: group
+              description: Settings for time-step control
+              required: false
+              specs:
+                - type: all_of
+                  specs:
+                    - name: decrease_factor
+                      type: double
+                      description: "Factor applied to the global time-step size when a time-step retry is requested"
+                      required: false
+                      default: 0.5
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1
+                          minimum_exclusive: true
+                          maximum_exclusive: true
+                    - name: min_time_step_ratio
+                      type: double
+                      description: "Minimum allowed global time-step size during time-step reduction, relative to the initial time-step size"
+                      required: false
+                      default: 0.001
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1
+                          minimum_exclusive: true
+                          maximum_exclusive: true
+                    - name: steps_to_increase
+                      type: int
+                      description: "Number of consecutively accepted time-steps on a reduced time-step size before increasing the global time-step size again"
+                      required: false
+                      default: 10
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 2147483647
+                          minimum_exclusive: true
+                          maximum_exclusive: false
+                    - name: max_time_step
+                      noneable: true
+                      type: double
+                      description: "Maximum allowed global time-step size during time-step recovery. If omitted, the initial time-step size is used and increase is only attempted if the current time-step size is smaller than the initial time-step size. If this is larger than the initial time-step size, time-step increase is attempted even if the time-step size has never been reduced. If this is smaller than the initial time-step size, time-step increase is only attempted once the current time-step size has been reduced below this value."
+                      required: false
+                      default: null
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1.7976931348623157e+308
+                          minimum_exclusive: true
+                          maximum_exclusive: false
+                    - name: increase_factor
+                      noneable: true
+                      type: double
+                      description: "Factor applied when increasing the global time-step size during time-step increase. If omitted, increase_factor = 1/decrease_factor. If 1.0, the time step is never increased."
+                      required: false
+                      default: null
+                      validator:
+                        range:
+                          minimum: 1
+                          maximum: 1.7976931348623157e+308
+                          minimum_exclusive: false
+                          maximum_exclusive: false
+                    - name: max_average_nonlinear_iterations
+                      noneable: true
+                      type: double
+                      description: "Time-step increase is attempted only if the average number of Newton iterations over the last step_to_increase steps is below this value. If omitted, time-step increase is attempted regardless of the number of Newton iterations."
+                      required: false
+                      default: null
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1.7976931348623157e+308
+                          minimum_exclusive: true
+                          maximum_exclusive: false
+                    - name: reduce_to_max_time
+                      type: bool
+                      description: "If true, the last time-step size of the simulation is reduced to exactly reach the specified maximum simulation time."
+                      required: false
+                      default: false
     - name: TSI DYNAMIC/PARTITIONED
       type: group
       required: false

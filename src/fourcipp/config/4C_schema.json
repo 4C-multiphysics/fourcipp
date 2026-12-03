@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: 037a8512654bca60d4aa2c16287e467918e23374\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: 62fa2462467e74323510ae56f0370e11a3a13725\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -378895,6 +378895,88 @@
             "structure",
             "thermo"
           ]
+        },
+        "DIVERCONT": {
+          "title": "DIVERCONT (enum)",
+          "description": "Action to be taken in case the nonlinear solver does not converge. If `adapt_step`, the time-step size is adapted according to the `time_step_control` settings. `ignore` ignores the non-convergence and continues anyway.",
+          "default": "stop",
+          "type": "string",
+          "enum": [
+            "stop",
+            "ignore",
+            "adapt_step"
+          ]
+        },
+        "time_step_control": {
+          "title": "time_step_control (group)",
+          "description": "Settings for time-step control",
+          "type": "object",
+          "properties": {
+            "decrease_factor": {
+              "title": "decrease_factor (double)",
+              "description": "Factor applied to the global time-step size when a time-step retry is requested",
+              "default": 0.5,
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "min_time_step_ratio": {
+              "title": "min_time_step_ratio (double)",
+              "description": "Minimum allowed global time-step size during time-step reduction, relative to the initial time-step size",
+              "default": 0.001,
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "steps_to_increase": {
+              "title": "steps_to_increase (int)",
+              "description": "Number of consecutively accepted time-steps on a reduced time-step size before increasing the global time-step size again",
+              "default": 10,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "max_time_step": {
+              "title": "max_time_step (double)",
+              "description": "Maximum allowed global time-step size during time-step recovery. If omitted, the initial time-step size is used and increase is only attempted if the current time-step size is smaller than the initial time-step size. If this is larger than the initial time-step size, time-step increase is attempted even if the time-step size has never been reduced. If this is smaller than the initial time-step size, time-step increase is only attempted once the current time-step size has been reduced below this value.",
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0,
+              "maximum": 1.7976931348623157e+308
+            },
+            "increase_factor": {
+              "title": "increase_factor (double)",
+              "description": "Factor applied when increasing the global time-step size during time-step increase. If omitted, increase_factor = 1/decrease_factor. If 1.0, the time step is never increased.",
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 1.7976931348623157e+308
+            },
+            "max_average_nonlinear_iterations": {
+              "title": "max_average_nonlinear_iterations (double)",
+              "description": "Time-step increase is attempted only if the average number of Newton iterations over the last step_to_increase steps is below this value. If omitted, time-step increase is attempted regardless of the number of Newton iterations.",
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0,
+              "maximum": 1.7976931348623157e+308
+            },
+            "reduce_to_max_time": {
+              "title": "reduce_to_max_time (bool)",
+              "description": "If true, the last time-step size of the simulation is reduced to exactly reach the specified maximum simulation time.",
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -388244,5 +388326,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "037a8512654bca60d4aa2c16287e467918e23374"
+  "$id": "62fa2462467e74323510ae56f0370e11a3a13725"
 }
