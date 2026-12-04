@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: 62fa2462467e74323510ae56f0370e11a3a13725\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: 9786b648e98cfc0e1a294ab2a8137cee32b77e06\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -383931,904 +383931,419 @@
         "air_properties"
       ]
     },
-    "reduced_lung": {
-      "title": "reduced_lung (group)",
-      "description": "Reduced-dimensional fluid dynamics in a 1D network",
+    "reduced_lung_1d_pipe_flow": {
+      "title": "reduced_lung_1d_pipe_flow (group)",
+      "description": "1D pipe flow model of a vessel network.",
       "type": "object",
       "properties": {
-        "general": {
-          "title": "general (group)",
-          "description": "Information needed for 1D modeling of fluid flow.",
+        "dynamics": {
+          "title": "dynamics (group)",
+          "description": "Time integration of the 1D pipe flow model.",
           "type": "object",
           "properties": {
-            "final_time": {
-              "title": "final_time (double)",
-              "description": "Final time when the simulation ends",
-              "type": "number"
-            },
-            "steps": {
-              "title": "steps (int)",
-              "description": "Number of time steps in the simulation",
-              "type": "integer",
+            "time_increment": {
+              "title": "time_increment (double)",
+              "description": "Time increment dt.",
+              "type": "number",
               "exclusiveMinimum": 0,
+              "maximum": 1.7976931348623157e+308
+            },
+            "number_of_steps": {
+              "title": "number_of_steps (int)",
+              "description": "Number of time steps.",
+              "type": "integer",
+              "minimum": 0,
               "maximum": 2147483647
             },
-            "result_every": {
-              "title": "result_every (int)",
-              "description": "Write result every n timestep",
+            "results_every": {
+              "title": "results_every (int)",
+              "description": "Increment for writing results; 0 writes none.",
+              "default": 1,
               "type": "integer",
-              "exclusiveMinimum": 0,
+              "minimum": 0,
               "maximum": 2147483647
             },
-            "fluid_properties": {
-              "title": "fluid_properties (group)",
-              "description": "Parameters of fluid",
-              "type": "object",
-              "properties": {
-                "density_rho": {
-                  "title": "density_rho (double)",
-                  "description": "Density of fluid",
-                  "type": "number",
-                  "exclusiveMinimum": 0,
-                  "maximum": 1.7976931348623157e+308
-                },
-                "viscosity_mu": {
-                  "title": "viscosity_mu (double)",
-                  "description": "Viscosity of fluid",
-                  "type": "number"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "density_rho",
-                "viscosity_mu"
-              ]
+            "linear_solver": {
+              "title": "linear_solver (int)",
+              "description": "Number of the linear solver used for the mass matrix.",
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "time_increment",
+            "number_of_steps",
+            "linear_solver"
+          ]
+        },
+        "geometry": {
+          "title": "geometry (group)",
+          "description": "Geometry of the vessel network.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "title": "file (path)",
+              "description": "Path to the VTU mesh file describing the vessel network. Either absolute or relative to the input file. The mesh provides the nodes and the line2 cells of the network and is also the source of all input fields that are given as `from_mesh`. Such fields are read from the cell data of the mesh; point data is not supported.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "file"
+          ]
+        },
+        "fluid_properties": {
+          "title": "fluid_properties (group)",
+          "description": "Properties of the fluid in the vessels.",
+          "type": "object",
+          "properties": {
+            "density": {
+              "title": "density (double)",
+              "description": "Density of the fluid.",
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1.7976931348623157e+308
             },
-            "material_parameters": {
-              "title": "material_parameters (group)",
-              "description": "Parameters of wall mechanics",
+            "dynamic_viscosity": {
+              "title": "dynamic_viscosity (double)",
+              "description": "Dynamic viscosity of the fluid.",
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1.7976931348623157e+308
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "density",
+            "dynamic_viscosity"
+          ]
+        },
+        "vessels": {
+          "title": "vessels (group)",
+          "description": "Geometry and wall properties of the vessels. Every cell of the mesh is a vessel element.",
+          "type": "object",
+          "properties": {
+            "radius": {
+              "title": "radius (selection)",
+              "description": "Reference radius of the vessel.",
               "type": "object",
-              "properties": {
-                "Young_E": {
-                  "title": "Young_E (selection)",
-                  "description": "Young's modulus depending on generation and vessel type.",
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "title": "constant",
-                      "description": "Constant value for the field.",
-                      "type": "object",
-                      "properties": {
-                        "constant": {
-                          "title": "constant (double)",
-                          "description": "Constant value for the field.",
-                          "type": "number"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "constant"
-                      ]
-                    },
-                    {
-                      "title": "from_file",
-                      "description": "Path to a file containing the input field data.",
-                      "type": "object",
-                      "properties": {
-                        "from_file": {
-                          "title": "from_file (path)",
-                          "description": "Path to a file containing the input field data.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_file"
-                      ]
-                    },
-                    {
-                      "title": "field_reference",
-                      "description": "Refer to a globally defined field by a name.",
-                      "type": "object",
-                      "properties": {
-                        "field_reference": {
-                          "title": "field_reference (string)",
-                          "description": "Refer to a globally defined field by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "field_reference"
-                      ]
-                    },
-                    {
-                      "title": "from_mesh",
-                      "description": "Refer to a field defined in the input mesh by a name.",
-                      "type": "object",
-                      "properties": {
-                        "from_mesh": {
-                          "title": "from_mesh (string)",
-                          "description": "Refer to a field defined in the input mesh by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_mesh"
-                      ]
-                    }
-                  ]
-                },
-                "Poisson_ratio_nue": {
-                  "title": "Poisson_ratio_nue (double)",
-                  "description": "Poisson ratio of material",
-                  "type": "number"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "Young_E",
-                "Poisson_ratio_nue"
-              ]
-            },
-            "geometry_parameters": {
-              "title": "geometry_parameters (group)",
-              "description": "Geometry of pulmonary vasculature",
-              "type": "object",
-              "properties": {
-                "reference_radius_r0": {
-                  "title": "reference_radius_r0 (selection)",
-                  "description": "Reference radius of element",
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "title": "constant",
-                      "description": "Constant value for the field.",
-                      "type": "object",
-                      "properties": {
-                        "constant": {
-                          "title": "constant (double)",
-                          "description": "Constant value for the field.",
-                          "type": "number"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "constant"
-                      ]
-                    },
-                    {
-                      "title": "from_file",
-                      "description": "Path to a file containing the input field data.",
-                      "type": "object",
-                      "properties": {
-                        "from_file": {
-                          "title": "from_file (path)",
-                          "description": "Path to a file containing the input field data.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_file"
-                      ]
-                    },
-                    {
-                      "title": "field_reference",
-                      "description": "Refer to a globally defined field by a name.",
-                      "type": "object",
-                      "properties": {
-                        "field_reference": {
-                          "title": "field_reference (string)",
-                          "description": "Refer to a globally defined field by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "field_reference"
-                      ]
-                    },
-                    {
-                      "title": "from_mesh",
-                      "description": "Refer to a field defined in the input mesh by a name.",
-                      "type": "object",
-                      "properties": {
-                        "from_mesh": {
-                          "title": "from_mesh (string)",
-                          "description": "Refer to a field defined in the input mesh by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_mesh"
-                      ]
-                    }
-                  ]
-                },
-                "thickness_th": {
-                  "title": "thickness_th (selection)",
-                  "description": "Wall thickness of element",
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "title": "constant",
-                      "description": "Constant value for the field.",
-                      "type": "object",
-                      "properties": {
-                        "constant": {
-                          "title": "constant (double)",
-                          "description": "Constant value for the field.",
-                          "type": "number"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "constant"
-                      ]
-                    },
-                    {
-                      "title": "from_file",
-                      "description": "Path to a file containing the input field data.",
-                      "type": "object",
-                      "properties": {
-                        "from_file": {
-                          "title": "from_file (path)",
-                          "description": "Path to a file containing the input field data.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_file"
-                      ]
-                    },
-                    {
-                      "title": "field_reference",
-                      "description": "Refer to a globally defined field by a name.",
-                      "type": "object",
-                      "properties": {
-                        "field_reference": {
-                          "title": "field_reference (string)",
-                          "description": "Refer to a globally defined field by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "field_reference"
-                      ]
-                    },
-                    {
-                      "title": "from_mesh",
-                      "description": "Refer to a field defined in the input mesh by a name.",
-                      "type": "object",
-                      "properties": {
-                        "from_mesh": {
-                          "title": "from_mesh (string)",
-                          "description": "Refer to a field defined in the input mesh by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_mesh"
-                      ]
-                    }
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "reference_radius_r0",
-                "thickness_th"
-              ]
-            },
-            "boundary_conditions": {
-              "title": "boundary_conditions (group)",
-              "description": "Parameters of fluid",
-              "type": "object",
-              "properties": {
-                "input": {
-                  "title": "input (enum)",
-                  "description": "Choice of prescribed parameter at inflow boundary",
-                  "type": "string",
-                  "enum": [
-                    "area",
-                    "flow",
-                    "pressure",
-                    "velocity"
-                  ]
-                },
-                "output": {
-                  "title": "output (enum)",
-                  "description": "Choice of prescribed parameter at outflow boundary",
-                  "type": "string",
-                  "enum": [
-                    "pressure",
-                    "reflection",
-                    "terminal_unit"
-                  ]
-                },
-                "function_ID": {
-                  "title": "function_ID (int)",
-                  "description": "ID of function describing the boundary condition",
-                  "type": "integer"
-                },
-                "condition_outflow": {
-                  "title": "condition_outflow (double)",
-                  "description": "Condition applied at the outlet, either pressure or reflection.",
-                  "type": "number"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "input",
-                "output",
-                "function_ID",
-                "condition_outflow"
-              ]
-            },
-            "terminal_units": {
-              "title": "terminal_units (group)",
-              "description": "Terminal units.",
-              "type": "object",
-              "properties": {
-                "terminal_unit_type": {
-                  "title": "terminal_unit_type (selection)",
-                  "description": "Type of terminal unit model.",
-                  "type": "object",
-                  "oneOf": [
-                    {
-                      "title": "constant",
-                      "description": "Constant value for the field.",
-                      "type": "object",
-                      "properties": {
-                        "constant": {
-                          "title": "constant (enum)",
-                          "description": "Constant value for the field.",
-                          "type": "string",
-                          "enum": [
-                            "RheologicalElasticity",
-                            "Windkessel",
-                            "StructuredTree"
-                          ]
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "constant"
-                      ]
-                    },
-                    {
-                      "title": "from_file",
-                      "description": "Path to a file containing the input field data.",
-                      "type": "object",
-                      "properties": {
-                        "from_file": {
-                          "title": "from_file (path)",
-                          "description": "Path to a file containing the input field data.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_file"
-                      ]
-                    },
-                    {
-                      "title": "field_reference",
-                      "description": "Refer to a globally defined field by a name.",
-                      "type": "object",
-                      "properties": {
-                        "field_reference": {
-                          "title": "field_reference (string)",
-                          "description": "Refer to a globally defined field by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "field_reference"
-                      ]
-                    },
-                    {
-                      "title": "from_mesh",
-                      "description": "Refer to a field defined in the input mesh by a name.",
-                      "type": "object",
-                      "properties": {
-                        "from_mesh": {
-                          "title": "from_mesh (string)",
-                          "description": "Refer to a field defined in the input mesh by a name.",
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "from_mesh"
-                      ]
-                    }
-                  ]
-                },
-                "rheological_model": {
-                  "title": "rheological_model (group)",
-                  "description": "Rheological model of the terminal unit.",
+              "oneOf": [
+                {
+                  "title": "constant",
+                  "description": "Constant value for the field.",
                   "type": "object",
                   "properties": {
-                    "rheological_model_type": {
-                      "title": "rheological_model_type (selection)",
-                      "description": "Type of the rheological model.",
-                      "type": "object",
-                      "oneOf": [
-                        {
-                          "title": "constant",
-                          "description": "Constant value for the field.",
-                          "type": "object",
-                          "properties": {
-                            "constant": {
-                              "title": "constant (enum)",
-                              "description": "Constant value for the field.",
-                              "type": "string",
-                              "enum": [
-                                "KelvinVoigt",
-                                "FourElementMaxwell"
-                              ]
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "constant"
-                          ]
-                        },
-                        {
-                          "title": "from_file",
-                          "description": "Path to a file containing the input field data.",
-                          "type": "object",
-                          "properties": {
-                            "from_file": {
-                              "title": "from_file (path)",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "from_file"
-                          ]
-                        },
-                        {
-                          "title": "field_reference",
-                          "description": "Refer to a globally defined field by a name.",
-                          "type": "object",
-                          "properties": {
-                            "field_reference": {
-                              "title": "field_reference (string)",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "field_reference"
-                          ]
-                        },
-                        {
-                          "title": "from_mesh",
-                          "description": "Refer to a field defined in the input mesh by a name.",
-                          "type": "object",
-                          "properties": {
-                            "from_mesh": {
-                              "title": "from_mesh (string)",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "from_mesh"
-                          ]
-                        }
-                      ]
-                    },
-                    "kelvin_voigt": {
-                      "title": "kelvin_voigt (group)",
-                      "description": "Kelvin-Voigt model of the terminal unit.",
-                      "type": "object",
-                      "properties": {
-                        "viscosity_kelvin_voigt_eta": {
-                          "title": "viscosity_kelvin_voigt_eta (selection)",
-                          "description": "Viscosity parameter (dashpot) of the terminal unit.",
-                          "type": "object",
-                          "oneOf": [
-                            {
-                              "title": "constant",
-                              "description": "Constant value for the field.",
-                              "type": "object",
-                              "properties": {
-                                "constant": {
-                                  "title": "constant (double)",
-                                  "description": "Constant value for the field.",
-                                  "type": "number"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "constant"
-                              ]
-                            },
-                            {
-                              "title": "from_file",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "object",
-                              "properties": {
-                                "from_file": {
-                                  "title": "from_file (path)",
-                                  "description": "Path to a file containing the input field data.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_file"
-                              ]
-                            },
-                            {
-                              "title": "field_reference",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "object",
-                              "properties": {
-                                "field_reference": {
-                                  "title": "field_reference (string)",
-                                  "description": "Refer to a globally defined field by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "field_reference"
-                              ]
-                            },
-                            {
-                              "title": "from_mesh",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "object",
-                              "properties": {
-                                "from_mesh": {
-                                  "title": "from_mesh (string)",
-                                  "description": "Refer to a field defined in the input mesh by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_mesh"
-                              ]
-                            }
-                          ]
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "viscosity_kelvin_voigt_eta"
-                      ]
-                    },
-                    "4_element_maxwell": {
-                      "title": "4_element_maxwell (group)",
-                      "description": "4-element Maxwell model of the terminal unit.",
-                      "type": "object",
-                      "properties": {
-                        "viscosity_kelvin_voigt_eta": {
-                          "title": "viscosity_kelvin_voigt_eta (selection)",
-                          "description": "Dashpot viscosity of the Kelvin-Voigt body of the terminal unit.",
-                          "type": "object",
-                          "oneOf": [
-                            {
-                              "title": "constant",
-                              "description": "Constant value for the field.",
-                              "type": "object",
-                              "properties": {
-                                "constant": {
-                                  "title": "constant (double)",
-                                  "description": "Constant value for the field.",
-                                  "type": "number"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "constant"
-                              ]
-                            },
-                            {
-                              "title": "from_file",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "object",
-                              "properties": {
-                                "from_file": {
-                                  "title": "from_file (path)",
-                                  "description": "Path to a file containing the input field data.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_file"
-                              ]
-                            },
-                            {
-                              "title": "field_reference",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "object",
-                              "properties": {
-                                "field_reference": {
-                                  "title": "field_reference (string)",
-                                  "description": "Refer to a globally defined field by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "field_reference"
-                              ]
-                            },
-                            {
-                              "title": "from_mesh",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "object",
-                              "properties": {
-                                "from_mesh": {
-                                  "title": "from_mesh (string)",
-                                  "description": "Refer to a field defined in the input mesh by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_mesh"
-                              ]
-                            }
-                          ]
-                        },
-                        "viscosity_maxwell_eta_m": {
-                          "title": "viscosity_maxwell_eta_m (selection)",
-                          "description": "Dashpot viscosity of the Maxwell body of the terminal unit.",
-                          "type": "object",
-                          "oneOf": [
-                            {
-                              "title": "constant",
-                              "description": "Constant value for the field.",
-                              "type": "object",
-                              "properties": {
-                                "constant": {
-                                  "title": "constant (double)",
-                                  "description": "Constant value for the field.",
-                                  "type": "number"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "constant"
-                              ]
-                            },
-                            {
-                              "title": "from_file",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "object",
-                              "properties": {
-                                "from_file": {
-                                  "title": "from_file (path)",
-                                  "description": "Path to a file containing the input field data.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_file"
-                              ]
-                            },
-                            {
-                              "title": "field_reference",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "object",
-                              "properties": {
-                                "field_reference": {
-                                  "title": "field_reference (string)",
-                                  "description": "Refer to a globally defined field by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "field_reference"
-                              ]
-                            },
-                            {
-                              "title": "from_mesh",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "object",
-                              "properties": {
-                                "from_mesh": {
-                                  "title": "from_mesh (string)",
-                                  "description": "Refer to a field defined in the input mesh by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_mesh"
-                              ]
-                            }
-                          ]
-                        },
-                        "elasticity_maxwell_e_m": {
-                          "title": "elasticity_maxwell_e_m (selection)",
-                          "description": "Spring stiffness of the Maxwell body of the terminal unit.",
-                          "type": "object",
-                          "oneOf": [
-                            {
-                              "title": "constant",
-                              "description": "Constant value for the field.",
-                              "type": "object",
-                              "properties": {
-                                "constant": {
-                                  "title": "constant (double)",
-                                  "description": "Constant value for the field.",
-                                  "type": "number"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "constant"
-                              ]
-                            },
-                            {
-                              "title": "from_file",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "object",
-                              "properties": {
-                                "from_file": {
-                                  "title": "from_file (path)",
-                                  "description": "Path to a file containing the input field data.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_file"
-                              ]
-                            },
-                            {
-                              "title": "field_reference",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "object",
-                              "properties": {
-                                "field_reference": {
-                                  "title": "field_reference (string)",
-                                  "description": "Refer to a globally defined field by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "field_reference"
-                              ]
-                            },
-                            {
-                              "title": "from_mesh",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "object",
-                              "properties": {
-                                "from_mesh": {
-                                  "title": "from_mesh (string)",
-                                  "description": "Refer to a field defined in the input mesh by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_mesh"
-                              ]
-                            }
-                          ]
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "viscosity_kelvin_voigt_eta",
-                        "viscosity_maxwell_eta_m",
-                        "elasticity_maxwell_e_m"
-                      ]
+                    "constant": {
+                      "title": "constant (double)",
+                      "description": "Constant value for the field.",
+                      "type": "number"
                     }
                   },
                   "additionalProperties": false,
                   "required": [
-                    "rheological_model_type"
+                    "constant"
                   ]
                 },
-                "elasticity_model": {
-                  "title": "elasticity_model (group)",
-                  "description": "Elasticity model for the customizable spring of the rheological model.",
+                {
+                  "title": "from_file",
+                  "description": "Path to a file containing the input field data.",
                   "type": "object",
                   "properties": {
-                    "elasticity_model_type": {
-                      "title": "elasticity_model_type (selection)",
-                      "description": "Type of the elastic model.",
-                      "type": "object",
-                      "oneOf": [
-                        {
-                          "title": "constant",
-                          "description": "Constant value for the field.",
-                          "type": "object",
-                          "properties": {
-                            "constant": {
-                              "title": "constant (enum)",
-                              "description": "Constant value for the field.",
-                              "type": "string",
-                              "enum": [
-                                "Linear",
-                                "Ogden"
-                              ]
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "constant"
-                          ]
-                        },
-                        {
-                          "title": "from_file",
-                          "description": "Path to a file containing the input field data.",
-                          "type": "object",
-                          "properties": {
-                            "from_file": {
-                              "title": "from_file (path)",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "from_file"
-                          ]
-                        },
-                        {
-                          "title": "field_reference",
-                          "description": "Refer to a globally defined field by a name.",
-                          "type": "object",
-                          "properties": {
-                            "field_reference": {
-                              "title": "field_reference (string)",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "field_reference"
-                          ]
-                        },
-                        {
-                          "title": "from_mesh",
-                          "description": "Refer to a field defined in the input mesh by a name.",
-                          "type": "object",
-                          "properties": {
-                            "from_mesh": {
-                              "title": "from_mesh (string)",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false,
-                          "required": [
-                            "from_mesh"
-                          ]
-                        }
-                      ]
-                    },
-                    "acinar_reference_volume_v0": {
-                      "title": "acinar_reference_volume_v0 (selection)",
-                      "description": "Reference volume of acinus at terminal unit.",
+                    "from_file": {
+                      "title": "from_file (path)",
+                      "description": "Path to a file containing the input field data.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "from_file"
+                  ]
+                },
+                {
+                  "title": "field_reference",
+                  "description": "Refer to a globally defined field by a name.",
+                  "type": "object",
+                  "properties": {
+                    "field_reference": {
+                      "title": "field_reference (string)",
+                      "description": "Refer to a globally defined field by a name.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "field_reference"
+                  ]
+                },
+                {
+                  "title": "from_mesh",
+                  "description": "Refer to a field defined in the input mesh by a name.",
+                  "type": "object",
+                  "properties": {
+                    "from_mesh": {
+                      "title": "from_mesh (string)",
+                      "description": "Refer to a field defined in the input mesh by a name.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "from_mesh"
+                  ]
+                }
+              ]
+            },
+            "wall_thickness": {
+              "title": "wall_thickness (selection)",
+              "description": "Wall thickness of the vessel.",
+              "type": "object",
+              "oneOf": [
+                {
+                  "title": "constant",
+                  "description": "Constant value for the field.",
+                  "type": "object",
+                  "properties": {
+                    "constant": {
+                      "title": "constant (double)",
+                      "description": "Constant value for the field.",
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "constant"
+                  ]
+                },
+                {
+                  "title": "from_file",
+                  "description": "Path to a file containing the input field data.",
+                  "type": "object",
+                  "properties": {
+                    "from_file": {
+                      "title": "from_file (path)",
+                      "description": "Path to a file containing the input field data.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "from_file"
+                  ]
+                },
+                {
+                  "title": "field_reference",
+                  "description": "Refer to a globally defined field by a name.",
+                  "type": "object",
+                  "properties": {
+                    "field_reference": {
+                      "title": "field_reference (string)",
+                      "description": "Refer to a globally defined field by a name.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "field_reference"
+                  ]
+                },
+                {
+                  "title": "from_mesh",
+                  "description": "Refer to a field defined in the input mesh by a name.",
+                  "type": "object",
+                  "properties": {
+                    "from_mesh": {
+                      "title": "from_mesh (string)",
+                      "description": "Refer to a field defined in the input mesh by a name.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "from_mesh"
+                  ]
+                }
+              ]
+            },
+            "young_modulus": {
+              "title": "young_modulus (selection)",
+              "description": "Young's modulus of the vessel wall.",
+              "type": "object",
+              "oneOf": [
+                {
+                  "title": "constant",
+                  "description": "Constant value for the field.",
+                  "type": "object",
+                  "properties": {
+                    "constant": {
+                      "title": "constant (double)",
+                      "description": "Constant value for the field.",
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "constant"
+                  ]
+                },
+                {
+                  "title": "from_file",
+                  "description": "Path to a file containing the input field data.",
+                  "type": "object",
+                  "properties": {
+                    "from_file": {
+                      "title": "from_file (path)",
+                      "description": "Path to a file containing the input field data.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "from_file"
+                  ]
+                },
+                {
+                  "title": "field_reference",
+                  "description": "Refer to a globally defined field by a name.",
+                  "type": "object",
+                  "properties": {
+                    "field_reference": {
+                      "title": "field_reference (string)",
+                      "description": "Refer to a globally defined field by a name.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "field_reference"
+                  ]
+                },
+                {
+                  "title": "from_mesh",
+                  "description": "Refer to a field defined in the input mesh by a name.",
+                  "type": "object",
+                  "properties": {
+                    "from_mesh": {
+                      "title": "from_mesh (string)",
+                      "description": "Refer to a field defined in the input mesh by a name.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "from_mesh"
+                  ]
+                }
+              ]
+            },
+            "poisson_ratio": {
+              "title": "poisson_ratio (double)",
+              "description": "Poisson ratio of the vessel wall.",
+              "type": "number",
+              "exclusiveMinimum": -1,
+              "exclusiveMaximum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "radius",
+            "wall_thickness",
+            "young_modulus",
+            "poisson_ratio"
+          ]
+        },
+        "boundary_conditions": {
+          "title": "boundary_conditions (group)",
+          "description": "Boundary conditions of the vessel network.",
+          "type": "object",
+          "properties": {
+            "pressure": {
+              "title": "pressure (list)",
+              "description": "Reusable pressure boundary condition definitions.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "title": "id (int)",
+                    "description": "Unique positive id of this definition. It is referenced by the `bc_id` point data of the mesh: every node with this `bc_id` carries this boundary condition. The id 0 marks nodes without a boundary condition and cannot be defined.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "function_id": {
+                    "title": "function_id (int)",
+                    "description": "Id of the function of time prescribing the boundary value.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "function_id"
+                ]
+              }
+            },
+            "flow": {
+              "title": "flow (list)",
+              "description": "Reusable volumetric flow boundary condition definitions.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "title": "id (int)",
+                    "description": "Unique positive id of this definition. It is referenced by the `bc_id` point data of the mesh: every node with this `bc_id` carries this boundary condition. The id 0 marks nodes without a boundary condition and cannot be defined.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "function_id": {
+                    "title": "function_id (int)",
+                    "description": "Id of the function of time prescribing the boundary value.",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "function_id"
+                ]
+              }
+            },
+            "outlet": {
+              "title": "outlet (group)",
+              "description": "Outlet model closing every outlet of the vessel network. Without it, every outlet node needs a 'pressure' or 'flow' boundary condition. Parameters given as fields can vary per element.",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "title": "type (enum)",
+                  "description": "Outlet model closing every outlet of the vessel network.",
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "RheologicalElasticity",
+                    "Windkessel",
+                    "StructuredTree",
+                    "Reflection",
+                    null
+                  ]
+                },
+                "rheological_elasticity_model": {
+                  "title": "rheological_elasticity_model (group)",
+                  "description": "Rheological-elasticity outlet parameters.",
+                  "type": "object",
+                  "properties": {
+                    "v0": {
+                      "title": "v0 (selection)",
+                      "description": "Reference volume of the outlet at simulation start.",
                       "type": "object",
                       "oneOf": [
                         {
@@ -384897,14 +384412,14 @@
                         }
                       ]
                     },
-                    "linear": {
-                      "title": "linear (group)",
-                      "description": "Linear elastic model in the rheological model of the terminal unit.",
+                    "rheological_model": {
+                      "title": "rheological_model (group)",
+                      "description": "Rheological model of the outlet.",
                       "type": "object",
                       "properties": {
-                        "elasticity_e": {
-                          "title": "elasticity_e (selection)",
-                          "description": "Linear elastic stiffness of the terminal unit.",
+                        "rheological_model_type": {
+                          "title": "rheological_model_type (selection)",
+                          "description": "Type of the rheological model.",
                           "type": "object",
                           "oneOf": [
                             {
@@ -384913,91 +384428,13 @@
                               "type": "object",
                               "properties": {
                                 "constant": {
-                                  "title": "constant (double)",
+                                  "title": "constant (enum)",
                                   "description": "Constant value for the field.",
-                                  "type": "number"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "constant"
-                              ]
-                            },
-                            {
-                              "title": "from_file",
-                              "description": "Path to a file containing the input field data.",
-                              "type": "object",
-                              "properties": {
-                                "from_file": {
-                                  "title": "from_file (path)",
-                                  "description": "Path to a file containing the input field data.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_file"
-                              ]
-                            },
-                            {
-                              "title": "field_reference",
-                              "description": "Refer to a globally defined field by a name.",
-                              "type": "object",
-                              "properties": {
-                                "field_reference": {
-                                  "title": "field_reference (string)",
-                                  "description": "Refer to a globally defined field by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "field_reference"
-                              ]
-                            },
-                            {
-                              "title": "from_mesh",
-                              "description": "Refer to a field defined in the input mesh by a name.",
-                              "type": "object",
-                              "properties": {
-                                "from_mesh": {
-                                  "title": "from_mesh (string)",
-                                  "description": "Refer to a field defined in the input mesh by a name.",
-                                  "type": "string"
-                                }
-                              },
-                              "additionalProperties": false,
-                              "required": [
-                                "from_mesh"
-                              ]
-                            }
-                          ]
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "elasticity_e"
-                      ]
-                    },
-                    "ogden": {
-                      "title": "ogden (group)",
-                      "description": "Ogden type spring in the rheological model of the terminal unit.",
-                      "type": "object",
-                      "properties": {
-                        "ogden_parameter_kappa": {
-                          "title": "ogden_parameter_kappa (selection)",
-                          "description": "Parameter Kappa in volumetric Ogden law.",
-                          "type": "object",
-                          "oneOf": [
-                            {
-                              "title": "constant",
-                              "description": "Constant value for the field.",
-                              "type": "object",
-                              "properties": {
-                                "constant": {
-                                  "title": "constant (double)",
-                                  "description": "Constant value for the field.",
-                                  "type": "number"
+                                  "type": "string",
+                                  "enum": [
+                                    "KelvinVoigt",
+                                    "FourElementMaxwell"
+                                  ]
                                 }
                               },
                               "additionalProperties": false,
@@ -385055,9 +384492,328 @@
                             }
                           ]
                         },
-                        "ogden_parameter_beta": {
-                          "title": "ogden_parameter_beta (selection)",
-                          "description": "Parameter Beta in volumetric Ogden law.",
+                        "kelvin_voigt": {
+                          "title": "kelvin_voigt (group)",
+                          "description": "Kelvin-Voigt model of the outlet.",
+                          "type": "object",
+                          "properties": {
+                            "viscosity_kelvin_voigt_eta": {
+                              "title": "viscosity_kelvin_voigt_eta (selection)",
+                              "description": "Dashpot viscosity of the Kelvin-Voigt body.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "viscosity_kelvin_voigt_eta"
+                          ]
+                        },
+                        "4_element_maxwell": {
+                          "title": "4_element_maxwell (group)",
+                          "description": "4-element Maxwell model of the outlet.",
+                          "type": "object",
+                          "properties": {
+                            "viscosity_kelvin_voigt_eta": {
+                              "title": "viscosity_kelvin_voigt_eta (selection)",
+                              "description": "Dashpot viscosity of the Kelvin-Voigt body.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            },
+                            "viscosity_maxwell_eta_m": {
+                              "title": "viscosity_maxwell_eta_m (selection)",
+                              "description": "Dashpot viscosity of the Maxwell body.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            },
+                            "elasticity_maxwell_e_m": {
+                              "title": "elasticity_maxwell_e_m (selection)",
+                              "description": "Spring stiffness of the Maxwell body.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "viscosity_kelvin_voigt_eta",
+                            "viscosity_maxwell_eta_m",
+                            "elasticity_maxwell_e_m"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "rheological_model_type"
+                      ]
+                    },
+                    "elasticity_model": {
+                      "title": "elasticity_model (group)",
+                      "description": "Elasticity model of the outlet.",
+                      "type": "object",
+                      "properties": {
+                        "elasticity_model_type": {
+                          "title": "elasticity_model_type (selection)",
+                          "description": "Type of the elasticity model.",
                           "type": "object",
                           "oneOf": [
                             {
@@ -385066,9 +384822,13 @@
                               "type": "object",
                               "properties": {
                                 "constant": {
-                                  "title": "constant (double)",
+                                  "title": "constant (enum)",
                                   "description": "Constant value for the field.",
-                                  "type": "number"
+                                  "type": "string",
+                                  "enum": [
+                                    "Linear",
+                                    "Ogden"
+                                  ]
                                 }
                               },
                               "additionalProperties": false,
@@ -385125,29 +384885,265 @@
                               ]
                             }
                           ]
+                        },
+                        "linear": {
+                          "title": "linear (group)",
+                          "description": "Linear elastic spring of the outlet.",
+                          "type": "object",
+                          "properties": {
+                            "elasticity_e": {
+                              "title": "elasticity_e (selection)",
+                              "description": "Linear elastic stiffness.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "elasticity_e"
+                          ]
+                        },
+                        "ogden": {
+                          "title": "ogden (group)",
+                          "description": "Volumetric Ogden spring of the outlet.",
+                          "type": "object",
+                          "properties": {
+                            "ogden_parameter_kappa": {
+                              "title": "ogden_parameter_kappa (selection)",
+                              "description": "Parameter kappa of the volumetric Ogden law.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            },
+                            "ogden_parameter_beta": {
+                              "title": "ogden_parameter_beta (selection)",
+                              "description": "Parameter beta of the volumetric Ogden law.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (double)",
+                                      "description": "Constant value for the field.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "ogden_parameter_kappa",
+                            "ogden_parameter_beta"
+                          ]
                         }
                       },
                       "additionalProperties": false,
                       "required": [
-                        "ogden_parameter_kappa",
-                        "ogden_parameter_beta"
+                        "elasticity_model_type"
                       ]
                     }
                   },
                   "additionalProperties": false,
                   "required": [
-                    "elasticity_model_type",
-                    "acinar_reference_volume_v0"
+                    "v0",
+                    "rheological_model",
+                    "elasticity_model"
                   ]
                 },
                 "windkessel_model": {
                   "title": "windkessel_model (group)",
-                  "description": "Windkessel (RCR) model for terminal units.",
+                  "description": "Windkessel outlet parameters.",
                   "type": "object",
                   "properties": {
                     "proximal_resistance_R_p": {
                       "title": "proximal_resistance_R_p (selection)",
-                      "description": "Proximal resistance of Windkessel model.",
+                      "description": "Proximal resistance of the Windkessel model.",
                       "type": "object",
                       "oneOf": [
                         {
@@ -385218,7 +385214,7 @@
                     },
                     "compliance_C": {
                       "title": "compliance_C (selection)",
-                      "description": "Compliance of Windkessel model.",
+                      "description": "Compliance of the Windkessel model.",
                       "type": "object",
                       "oneOf": [
                         {
@@ -385289,7 +385285,7 @@
                     },
                     "distal_resistance_R_d": {
                       "title": "distal_resistance_R_d (selection)",
-                      "description": "Distal resistance of Windkessel model.",
+                      "description": "Distal resistance of the Windkessel model.",
                       "type": "object",
                       "oneOf": [
                         {
@@ -385360,7 +385356,7 @@
                     },
                     "pressure_peripheral": {
                       "title": "pressure_peripheral (selection)",
-                      "description": "Peripheral pressure after Windkessel model.",
+                      "description": "Peripheral pressure after the Windkessel model.",
                       "type": "object",
                       "oneOf": [
                         {
@@ -385440,7 +385436,7 @@
                 },
                 "structured_tree_model": {
                   "title": "structured_tree_model (group)",
-                  "description": "Structured tree outflow model (Olufsen et al., doi: 10.1152/ajpheart.1999.276.1.H257) for terminal units.",
+                  "description": "Structured tree outlet parameters.",
                   "type": "object",
                   "properties": {
                     "exponent_xi": {
@@ -385729,7 +385725,7 @@
                     },
                     "stiffness_function_id": {
                       "title": "stiffness_function_id (selection)",
-                      "description": "FUNCT ID defining the arterial stiffness $\\frac{Eh}{r}$ must be a VARFUNCTION with variable $r$.",
+                      "description": "FUNCT ID defining $Eh/r$ as a VARFUNCTION in $r$.",
                       "type": "object",
                       "oneOf": [
                         {
@@ -385960,29 +385956,103 @@
                     "length_coefficient",
                     "length_exponent"
                   ]
+                },
+                "reflection_model": {
+                  "title": "reflection_model (group)",
+                  "description": "Reflection outlet parameters.",
+                  "type": "object",
+                  "properties": {
+                    "reflection_factor": {
+                      "title": "reflection_factor (selection)",
+                      "description": "Reflection coefficient of the outgoing wave (0 is a free outflow, values in [-1, 1] are valid).",
+                      "type": "object",
+                      "oneOf": [
+                        {
+                          "title": "constant",
+                          "description": "Constant value for the field.",
+                          "type": "object",
+                          "properties": {
+                            "constant": {
+                              "title": "constant (double)",
+                              "description": "Constant value for the field.",
+                              "type": "number"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "constant"
+                          ]
+                        },
+                        {
+                          "title": "from_file",
+                          "description": "Path to a file containing the input field data.",
+                          "type": "object",
+                          "properties": {
+                            "from_file": {
+                              "title": "from_file (path)",
+                              "description": "Path to a file containing the input field data.",
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "from_file"
+                          ]
+                        },
+                        {
+                          "title": "field_reference",
+                          "description": "Refer to a globally defined field by a name.",
+                          "type": "object",
+                          "properties": {
+                            "field_reference": {
+                              "title": "field_reference (string)",
+                              "description": "Refer to a globally defined field by a name.",
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "field_reference"
+                          ]
+                        },
+                        {
+                          "title": "from_mesh",
+                          "description": "Refer to a field defined in the input mesh by a name.",
+                          "type": "object",
+                          "properties": {
+                            "from_mesh": {
+                              "title": "from_mesh (string)",
+                              "description": "Refer to a field defined in the input mesh by a name.",
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "from_mesh"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "reflection_factor"
+                  ]
                 }
               },
-              "additionalProperties": false,
-              "required": [
-                "terminal_unit_type"
-              ]
+              "additionalProperties": false
             }
           },
-          "additionalProperties": false,
-          "required": [
-            "final_time",
-            "steps",
-            "result_every",
-            "fluid_properties",
-            "material_parameters",
-            "geometry_parameters",
-            "boundary_conditions"
-          ]
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,
       "required": [
-        "general"
+        "dynamics",
+        "geometry",
+        "fluid_properties",
+        "vessels",
+        "boundary_conditions"
       ]
     },
     "STRUCTURE ELEMENTS": {
@@ -388326,5 +388396,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "62fa2462467e74323510ae56f0370e11a3a13725"
+  "$id": "9786b648e98cfc0e1a294ab2a8137cee32b77e06"
 }

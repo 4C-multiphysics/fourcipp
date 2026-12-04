@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: 62fa2462467e74323510ae56f0370e11a3a13725
+  commit_hash: 9786b648e98cfc0e1a294ab2a8137cee32b77e06
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -52870,453 +52870,286 @@ sections:
                       type: double
                       description: "Density of air in the reduced dimensional lung simulation."
                       required: true
-    - name: reduced_lung
+    - name: reduced_lung_1d_pipe_flow
       type: group
-      description: Reduced-dimensional fluid dynamics in a 1D network
+      description: 1D pipe flow model of a vessel network.
       required: false
       specs:
         - type: all_of
           specs:
-            - name: general
+            - name: dynamics
               type: group
-              description: Information needed for 1D modeling of fluid flow.
+              description: Time integration of the 1D pipe flow model.
               required: true
               specs:
                 - type: all_of
                   specs:
-                    - name: final_time
+                    - name: time_increment
                       type: double
-                      description: "Final time when the simulation ends"
+                      description: "Time increment dt."
                       required: true
-                    - name: steps
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1.7976931348623157e+308
+                          minimum_exclusive: true
+                          maximum_exclusive: false
+                    - name: number_of_steps
                       type: int
-                      description: "Number of time steps in the simulation"
+                      description: "Number of time steps."
                       required: true
                       validator:
                         range:
                           minimum: 0
                           maximum: 2147483647
-                          minimum_exclusive: true
+                          minimum_exclusive: false
                           maximum_exclusive: false
-                    - name: result_every
+                    - name: results_every
                       type: int
-                      description: "Write result every n timestep"
-                      required: true
+                      description: "Increment for writing results; 0 writes none."
+                      required: false
+                      default: 1
                       validator:
                         range:
                           minimum: 0
                           maximum: 2147483647
+                          minimum_exclusive: false
+                          maximum_exclusive: false
+                    - name: linear_solver
+                      type: int
+                      description: "Number of the linear solver used for the mass matrix."
+                      required: true
+            - name: geometry
+              type: group
+              description: Geometry of the vessel network.
+              required: true
+              specs:
+                - type: all_of
+                  specs:
+                    - name: file
+                      type: path
+                      description: "Path to the VTU mesh file describing the vessel network. Either absolute or relative to the input file. The mesh provides the nodes and the line2 cells of the network and is also the source of all input fields that are given as `from_mesh`. Such fields are read from the cell data of the mesh; point data is not supported."
+                      required: true
+            - name: fluid_properties
+              type: group
+              description: Properties of the fluid in the vessels.
+              required: true
+              specs:
+                - type: all_of
+                  specs:
+                    - name: density
+                      type: double
+                      description: "Density of the fluid."
+                      required: true
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1.7976931348623157e+308
                           minimum_exclusive: true
                           maximum_exclusive: false
-                    - name: fluid_properties
-                      type: group
-                      description: Parameters of fluid
+                    - name: dynamic_viscosity
+                      type: double
+                      description: "Dynamic viscosity of the fluid."
                       required: true
-                      specs:
-                        - type: all_of
-                          specs:
-                            - name: density_rho
-                              type: double
-                              description: "Density of fluid"
-                              required: true
-                              validator:
-                                range:
-                                  minimum: 0
-                                  maximum: 1.7976931348623157e+308
-                                  minimum_exclusive: true
-                                  maximum_exclusive: false
-                            - name: viscosity_mu
-                              type: double
-                              description: "Viscosity of fluid"
-                              required: true
-                    - name: material_parameters
-                      type: group
-                      description: Parameters of wall mechanics
+                      validator:
+                        range:
+                          minimum: 0
+                          maximum: 1.7976931348623157e+308
+                          minimum_exclusive: true
+                          maximum_exclusive: false
+            - name: vessels
+              type: group
+              description: Geometry and wall properties of the vessels. Every cell of the mesh is a vessel element.
+              required: true
+              specs:
+                - type: all_of
+                  specs:
+                    - name: radius
+                      type: selection
+                      description: "Reference radius of the vessel."
                       required: true
-                      specs:
-                        - type: all_of
-                          specs:
-                            - name: Young_E
-                              type: selection
-                              description: "Young's modulus depending on generation and vessel type."
-                              required: true
-                              choices:
-                                - name: constant
-                                  spec:
-                                    name: constant
-                                    type: double
-                                    description: "Constant value for the field."
-                                    required: true
-                                - name: from_file
-                                  spec:
-                                    name: from_file
-                                    type: path
-                                    description: "Path to a file containing the input field data."
-                                    required: true
-                                - name: field_reference
-                                  spec:
-                                    name: field_reference
-                                    type: string
-                                    description: "Refer to a globally defined field by a name."
-                                    required: true
-                                - name: from_mesh
-                                  spec:
-                                    name: from_mesh
-                                    type: string
-                                    description: "Refer to a field defined in the input mesh by a name."
-                                    required: true
-                            - name: Poisson_ratio_nue
-                              type: double
-                              description: "Poisson ratio of material"
-                              required: true
-                    - name: geometry_parameters
-                      type: group
-                      description: Geometry of pulmonary vasculature
+                      choices:
+                        - name: constant
+                          spec:
+                            name: constant
+                            type: double
+                            description: "Constant value for the field."
+                            required: true
+                        - name: from_file
+                          spec:
+                            name: from_file
+                            type: path
+                            description: "Path to a file containing the input field data."
+                            required: true
+                        - name: field_reference
+                          spec:
+                            name: field_reference
+                            type: string
+                            description: "Refer to a globally defined field by a name."
+                            required: true
+                        - name: from_mesh
+                          spec:
+                            name: from_mesh
+                            type: string
+                            description: "Refer to a field defined in the input mesh by a name."
+                            required: true
+                    - name: wall_thickness
+                      type: selection
+                      description: "Wall thickness of the vessel."
                       required: true
-                      specs:
-                        - type: all_of
-                          specs:
-                            - name: reference_radius_r0
-                              type: selection
-                              description: "Reference radius of element"
-                              required: true
-                              choices:
-                                - name: constant
-                                  spec:
-                                    name: constant
-                                    type: double
-                                    description: "Constant value for the field."
-                                    required: true
-                                - name: from_file
-                                  spec:
-                                    name: from_file
-                                    type: path
-                                    description: "Path to a file containing the input field data."
-                                    required: true
-                                - name: field_reference
-                                  spec:
-                                    name: field_reference
-                                    type: string
-                                    description: "Refer to a globally defined field by a name."
-                                    required: true
-                                - name: from_mesh
-                                  spec:
-                                    name: from_mesh
-                                    type: string
-                                    description: "Refer to a field defined in the input mesh by a name."
-                                    required: true
-                            - name: thickness_th
-                              type: selection
-                              description: "Wall thickness of element"
-                              required: true
-                              choices:
-                                - name: constant
-                                  spec:
-                                    name: constant
-                                    type: double
-                                    description: "Constant value for the field."
-                                    required: true
-                                - name: from_file
-                                  spec:
-                                    name: from_file
-                                    type: path
-                                    description: "Path to a file containing the input field data."
-                                    required: true
-                                - name: field_reference
-                                  spec:
-                                    name: field_reference
-                                    type: string
-                                    description: "Refer to a globally defined field by a name."
-                                    required: true
-                                - name: from_mesh
-                                  spec:
-                                    name: from_mesh
-                                    type: string
-                                    description: "Refer to a field defined in the input mesh by a name."
-                                    required: true
-                    - name: boundary_conditions
-                      type: group
-                      description: Parameters of fluid
+                      choices:
+                        - name: constant
+                          spec:
+                            name: constant
+                            type: double
+                            description: "Constant value for the field."
+                            required: true
+                        - name: from_file
+                          spec:
+                            name: from_file
+                            type: path
+                            description: "Path to a file containing the input field data."
+                            required: true
+                        - name: field_reference
+                          spec:
+                            name: field_reference
+                            type: string
+                            description: "Refer to a globally defined field by a name."
+                            required: true
+                        - name: from_mesh
+                          spec:
+                            name: from_mesh
+                            type: string
+                            description: "Refer to a field defined in the input mesh by a name."
+                            required: true
+                    - name: young_modulus
+                      type: selection
+                      description: "Young's modulus of the vessel wall."
                       required: true
-                      specs:
-                        - type: all_of
-                          specs:
-                            - name: input
-                              type: enum
-                              description: "Choice of prescribed parameter at inflow boundary"
-                              required: true
-                              choices:
-                                - name: "area"
-                                - name: "flow"
-                                - name: "pressure"
-                                - name: "velocity"
-                            - name: output
-                              type: enum
-                              description: "Choice of prescribed parameter at outflow boundary"
-                              required: true
-                              choices:
-                                - name: "pressure"
-                                - name: "reflection"
-                                - name: "terminal_unit"
-                            - name: function_ID
-                              type: int
-                              description: "ID of function describing the boundary condition"
-                              required: true
-                            - name: condition_outflow
-                              type: double
-                              description: "Condition applied at the outlet, either pressure or reflection."
-                              required: true
-                    - name: terminal_units
+                      choices:
+                        - name: constant
+                          spec:
+                            name: constant
+                            type: double
+                            description: "Constant value for the field."
+                            required: true
+                        - name: from_file
+                          spec:
+                            name: from_file
+                            type: path
+                            description: "Path to a file containing the input field data."
+                            required: true
+                        - name: field_reference
+                          spec:
+                            name: field_reference
+                            type: string
+                            description: "Refer to a globally defined field by a name."
+                            required: true
+                        - name: from_mesh
+                          spec:
+                            name: from_mesh
+                            type: string
+                            description: "Refer to a field defined in the input mesh by a name."
+                            required: true
+                    - name: poisson_ratio
+                      type: double
+                      description: "Poisson ratio of the vessel wall."
+                      required: true
+                      validator:
+                        range:
+                          minimum: -1
+                          maximum: 1
+                          minimum_exclusive: true
+                          maximum_exclusive: true
+            - name: boundary_conditions
+              type: group
+              description: Boundary conditions of the vessel network.
+              required: true
+              specs:
+                - type: all_of
+                  specs:
+                    - name: pressure
+                      type: list
+                      description: Reusable pressure boundary condition definitions.
+                      required: false
+                      spec:
+                        type: all_of
+                        specs:
+                          - name: id
+                            type: int
+                            description: "Unique positive id of this definition. It is referenced by the `bc_id` point data of the mesh: every node with this `bc_id` carries this boundary condition. The id 0 marks nodes without a boundary condition and cannot be defined."
+                            required: true
+                            validator:
+                              range:
+                                minimum: 0
+                                maximum: 2147483647
+                                minimum_exclusive: true
+                                maximum_exclusive: false
+                          - name: function_id
+                            type: int
+                            description: "Id of the function of time prescribing the boundary value."
+                            required: true
+                            validator:
+                              range:
+                                minimum: 0
+                                maximum: 2147483647
+                                minimum_exclusive: true
+                                maximum_exclusive: false
+                    - name: flow
+                      type: list
+                      description: Reusable volumetric flow boundary condition definitions.
+                      required: false
+                      spec:
+                        type: all_of
+                        specs:
+                          - name: id
+                            type: int
+                            description: "Unique positive id of this definition. It is referenced by the `bc_id` point data of the mesh: every node with this `bc_id` carries this boundary condition. The id 0 marks nodes without a boundary condition and cannot be defined."
+                            required: true
+                            validator:
+                              range:
+                                minimum: 0
+                                maximum: 2147483647
+                                minimum_exclusive: true
+                                maximum_exclusive: false
+                          - name: function_id
+                            type: int
+                            description: "Id of the function of time prescribing the boundary value."
+                            required: true
+                            validator:
+                              range:
+                                minimum: 0
+                                maximum: 2147483647
+                                minimum_exclusive: true
+                                maximum_exclusive: false
+                    - name: outlet
                       type: group
-                      description: Terminal units.
+                      description: Outlet model closing every outlet of the vessel network. Without it, every outlet node needs a 'pressure' or 'flow' boundary condition. Parameters given as fields can vary per element.
                       required: false
                       specs:
                         - type: all_of
                           specs:
-                            - name: terminal_unit_type
-                              type: selection
-                              description: "Type of terminal unit model."
-                              required: true
+                            - name: type
+                              noneable: true
+                              type: enum
+                              description: "Outlet model closing every outlet of the vessel network."
+                              required: false
+                              default: null
                               choices:
-                                - name: constant
-                                  spec:
-                                    name: constant
-                                    type: enum
-                                    description: "Constant value for the field."
-                                    required: true
-                                    choices:
-                                      - name: RheologicalElasticity
-                                      - name: Windkessel
-                                      - name: StructuredTree
-                                - name: from_file
-                                  spec:
-                                    name: from_file
-                                    type: path
-                                    description: "Path to a file containing the input field data."
-                                    required: true
-                                - name: field_reference
-                                  spec:
-                                    name: field_reference
-                                    type: string
-                                    description: "Refer to a globally defined field by a name."
-                                    required: true
-                                - name: from_mesh
-                                  spec:
-                                    name: from_mesh
-                                    type: string
-                                    description: "Refer to a field defined in the input mesh by a name."
-                                    required: true
-                            - name: rheological_model
+                                - name: RheologicalElasticity
+                                - name: Windkessel
+                                - name: StructuredTree
+                                - name: Reflection
+                            - name: rheological_elasticity_model
                               type: group
-                              description: Rheological model of the terminal unit.
+                              description: Rheological-elasticity outlet parameters.
                               required: false
                               specs:
                                 - type: all_of
                                   specs:
-                                    - name: rheological_model_type
+                                    - name: v0
                                       type: selection
-                                      description: "Type of the rheological model."
-                                      required: true
-                                      choices:
-                                        - name: constant
-                                          spec:
-                                            name: constant
-                                            type: enum
-                                            description: "Constant value for the field."
-                                            required: true
-                                            choices:
-                                              - name: KelvinVoigt
-                                              - name: FourElementMaxwell
-                                        - name: from_file
-                                          spec:
-                                            name: from_file
-                                            type: path
-                                            description: "Path to a file containing the input field data."
-                                            required: true
-                                        - name: field_reference
-                                          spec:
-                                            name: field_reference
-                                            type: string
-                                            description: "Refer to a globally defined field by a name."
-                                            required: true
-                                        - name: from_mesh
-                                          spec:
-                                            name: from_mesh
-                                            type: string
-                                            description: "Refer to a field defined in the input mesh by a name."
-                                            required: true
-                                    - name: kelvin_voigt
-                                      type: group
-                                      description: Kelvin-Voigt model of the terminal unit.
-                                      required: false
-                                      specs:
-                                        - type: all_of
-                                          specs:
-                                            - name: viscosity_kelvin_voigt_eta
-                                              type: selection
-                                              description: "Viscosity parameter (dashpot) of the terminal unit."
-                                              required: true
-                                              choices:
-                                                - name: constant
-                                                  spec:
-                                                    name: constant
-                                                    type: double
-                                                    description: "Constant value for the field."
-                                                    required: true
-                                                - name: from_file
-                                                  spec:
-                                                    name: from_file
-                                                    type: path
-                                                    description: "Path to a file containing the input field data."
-                                                    required: true
-                                                - name: field_reference
-                                                  spec:
-                                                    name: field_reference
-                                                    type: string
-                                                    description: "Refer to a globally defined field by a name."
-                                                    required: true
-                                                - name: from_mesh
-                                                  spec:
-                                                    name: from_mesh
-                                                    type: string
-                                                    description: "Refer to a field defined in the input mesh by a name."
-                                                    required: true
-                                    - name: 4_element_maxwell
-                                      type: group
-                                      description: 4-element Maxwell model of the terminal unit.
-                                      required: false
-                                      specs:
-                                        - type: all_of
-                                          specs:
-                                            - name: viscosity_kelvin_voigt_eta
-                                              type: selection
-                                              description: "Dashpot viscosity of the Kelvin-Voigt body of the terminal unit."
-                                              required: true
-                                              choices:
-                                                - name: constant
-                                                  spec:
-                                                    name: constant
-                                                    type: double
-                                                    description: "Constant value for the field."
-                                                    required: true
-                                                - name: from_file
-                                                  spec:
-                                                    name: from_file
-                                                    type: path
-                                                    description: "Path to a file containing the input field data."
-                                                    required: true
-                                                - name: field_reference
-                                                  spec:
-                                                    name: field_reference
-                                                    type: string
-                                                    description: "Refer to a globally defined field by a name."
-                                                    required: true
-                                                - name: from_mesh
-                                                  spec:
-                                                    name: from_mesh
-                                                    type: string
-                                                    description: "Refer to a field defined in the input mesh by a name."
-                                                    required: true
-                                            - name: viscosity_maxwell_eta_m
-                                              type: selection
-                                              description: "Dashpot viscosity of the Maxwell body of the terminal unit."
-                                              required: true
-                                              choices:
-                                                - name: constant
-                                                  spec:
-                                                    name: constant
-                                                    type: double
-                                                    description: "Constant value for the field."
-                                                    required: true
-                                                - name: from_file
-                                                  spec:
-                                                    name: from_file
-                                                    type: path
-                                                    description: "Path to a file containing the input field data."
-                                                    required: true
-                                                - name: field_reference
-                                                  spec:
-                                                    name: field_reference
-                                                    type: string
-                                                    description: "Refer to a globally defined field by a name."
-                                                    required: true
-                                                - name: from_mesh
-                                                  spec:
-                                                    name: from_mesh
-                                                    type: string
-                                                    description: "Refer to a field defined in the input mesh by a name."
-                                                    required: true
-                                            - name: elasticity_maxwell_e_m
-                                              type: selection
-                                              description: "Spring stiffness of the Maxwell body of the terminal unit."
-                                              required: true
-                                              choices:
-                                                - name: constant
-                                                  spec:
-                                                    name: constant
-                                                    type: double
-                                                    description: "Constant value for the field."
-                                                    required: true
-                                                - name: from_file
-                                                  spec:
-                                                    name: from_file
-                                                    type: path
-                                                    description: "Path to a file containing the input field data."
-                                                    required: true
-                                                - name: field_reference
-                                                  spec:
-                                                    name: field_reference
-                                                    type: string
-                                                    description: "Refer to a globally defined field by a name."
-                                                    required: true
-                                                - name: from_mesh
-                                                  spec:
-                                                    name: from_mesh
-                                                    type: string
-                                                    description: "Refer to a field defined in the input mesh by a name."
-                                                    required: true
-                            - name: elasticity_model
-                              type: group
-                              description: Elasticity model for the customizable spring of the rheological model.
-                              required: false
-                              specs:
-                                - type: all_of
-                                  specs:
-                                    - name: elasticity_model_type
-                                      type: selection
-                                      description: "Type of the elastic model."
-                                      required: true
-                                      choices:
-                                        - name: constant
-                                          spec:
-                                            name: constant
-                                            type: enum
-                                            description: "Constant value for the field."
-                                            required: true
-                                            choices:
-                                              - name: Linear
-                                              - name: Ogden
-                                        - name: from_file
-                                          spec:
-                                            name: from_file
-                                            type: path
-                                            description: "Path to a file containing the input field data."
-                                            required: true
-                                        - name: field_reference
-                                          spec:
-                                            name: field_reference
-                                            type: string
-                                            description: "Refer to a globally defined field by a name."
-                                            required: true
-                                        - name: from_mesh
-                                          spec:
-                                            name: from_mesh
-                                            type: string
-                                            description: "Refer to a field defined in the input mesh by a name."
-                                            required: true
-                                    - name: acinar_reference_volume_v0
-                                      type: selection
-                                      description: "Reference volume of acinus at terminal unit."
+                                      description: "Reference volume of the outlet at simulation start."
                                       required: true
                                       choices:
                                         - name: constant
@@ -53343,24 +53176,27 @@ sections:
                                             type: string
                                             description: "Refer to a field defined in the input mesh by a name."
                                             required: true
-                                    - name: linear
+                                    - name: rheological_model
                                       type: group
-                                      description: Linear elastic model in the rheological model of the terminal unit.
-                                      required: false
+                                      description: Rheological model of the outlet.
+                                      required: true
                                       specs:
                                         - type: all_of
                                           specs:
-                                            - name: elasticity_e
+                                            - name: rheological_model_type
                                               type: selection
-                                              description: "Linear elastic stiffness of the terminal unit."
+                                              description: "Type of the rheological model."
                                               required: true
                                               choices:
                                                 - name: constant
                                                   spec:
                                                     name: constant
-                                                    type: double
+                                                    type: enum
                                                     description: "Constant value for the field."
                                                     required: true
+                                                    choices:
+                                                      - name: KelvinVoigt
+                                                      - name: FourElementMaxwell
                                                 - name: from_file
                                                   spec:
                                                     name: from_file
@@ -53379,24 +53215,157 @@ sections:
                                                     type: string
                                                     description: "Refer to a field defined in the input mesh by a name."
                                                     required: true
-                                    - name: ogden
+                                            - name: kelvin_voigt
+                                              type: group
+                                              description: Kelvin-Voigt model of the outlet.
+                                              required: false
+                                              specs:
+                                                - type: all_of
+                                                  specs:
+                                                    - name: viscosity_kelvin_voigt_eta
+                                                      type: selection
+                                                      description: "Dashpot viscosity of the Kelvin-Voigt body."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                            - name: 4_element_maxwell
+                                              type: group
+                                              description: 4-element Maxwell model of the outlet.
+                                              required: false
+                                              specs:
+                                                - type: all_of
+                                                  specs:
+                                                    - name: viscosity_kelvin_voigt_eta
+                                                      type: selection
+                                                      description: "Dashpot viscosity of the Kelvin-Voigt body."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                                    - name: viscosity_maxwell_eta_m
+                                                      type: selection
+                                                      description: "Dashpot viscosity of the Maxwell body."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                                    - name: elasticity_maxwell_e_m
+                                                      type: selection
+                                                      description: "Spring stiffness of the Maxwell body."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                    - name: elasticity_model
                                       type: group
-                                      description: Ogden type spring in the rheological model of the terminal unit.
-                                      required: false
+                                      description: Elasticity model of the outlet.
+                                      required: true
                                       specs:
                                         - type: all_of
                                           specs:
-                                            - name: ogden_parameter_kappa
+                                            - name: elasticity_model_type
                                               type: selection
-                                              description: "Parameter Kappa in volumetric Ogden law."
+                                              description: "Type of the elasticity model."
                                               required: true
                                               choices:
                                                 - name: constant
                                                   spec:
                                                     name: constant
-                                                    type: double
+                                                    type: enum
                                                     description: "Constant value for the field."
                                                     required: true
+                                                    choices:
+                                                      - name: Linear
+                                                      - name: Ogden
                                                 - name: from_file
                                                   spec:
                                                     name: from_file
@@ -53415,45 +53384,117 @@ sections:
                                                     type: string
                                                     description: "Refer to a field defined in the input mesh by a name."
                                                     required: true
-                                            - name: ogden_parameter_beta
-                                              type: selection
-                                              description: "Parameter Beta in volumetric Ogden law."
-                                              required: true
-                                              choices:
-                                                - name: constant
-                                                  spec:
-                                                    name: constant
-                                                    type: double
-                                                    description: "Constant value for the field."
-                                                    required: true
-                                                - name: from_file
-                                                  spec:
-                                                    name: from_file
-                                                    type: path
-                                                    description: "Path to a file containing the input field data."
-                                                    required: true
-                                                - name: field_reference
-                                                  spec:
-                                                    name: field_reference
-                                                    type: string
-                                                    description: "Refer to a globally defined field by a name."
-                                                    required: true
-                                                - name: from_mesh
-                                                  spec:
-                                                    name: from_mesh
-                                                    type: string
-                                                    description: "Refer to a field defined in the input mesh by a name."
-                                                    required: true
+                                            - name: linear
+                                              type: group
+                                              description: Linear elastic spring of the outlet.
+                                              required: false
+                                              specs:
+                                                - type: all_of
+                                                  specs:
+                                                    - name: elasticity_e
+                                                      type: selection
+                                                      description: "Linear elastic stiffness."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                            - name: ogden
+                                              type: group
+                                              description: Volumetric Ogden spring of the outlet.
+                                              required: false
+                                              specs:
+                                                - type: all_of
+                                                  specs:
+                                                    - name: ogden_parameter_kappa
+                                                      type: selection
+                                                      description: "Parameter kappa of the volumetric Ogden law."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                                    - name: ogden_parameter_beta
+                                                      type: selection
+                                                      description: "Parameter beta of the volumetric Ogden law."
+                                                      required: true
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
                             - name: windkessel_model
                               type: group
-                              description: Windkessel (RCR) model for terminal units.
+                              description: Windkessel outlet parameters.
                               required: false
                               specs:
                                 - type: all_of
                                   specs:
                                     - name: proximal_resistance_R_p
                                       type: selection
-                                      description: "Proximal resistance of Windkessel model."
+                                      description: "Proximal resistance of the Windkessel model."
                                       required: true
                                       choices:
                                         - name: constant
@@ -53482,7 +53523,7 @@ sections:
                                             required: true
                                     - name: compliance_C
                                       type: selection
-                                      description: "Compliance of Windkessel model."
+                                      description: "Compliance of the Windkessel model."
                                       required: true
                                       choices:
                                         - name: constant
@@ -53511,7 +53552,7 @@ sections:
                                             required: true
                                     - name: distal_resistance_R_d
                                       type: selection
-                                      description: "Distal resistance of Windkessel model."
+                                      description: "Distal resistance of the Windkessel model."
                                       required: true
                                       choices:
                                         - name: constant
@@ -53540,7 +53581,7 @@ sections:
                                             required: true
                                     - name: pressure_peripheral
                                       type: selection
-                                      description: "Peripheral pressure after Windkessel model."
+                                      description: "Peripheral pressure after the Windkessel model."
                                       required: true
                                       choices:
                                         - name: constant
@@ -53569,7 +53610,7 @@ sections:
                                             required: true
                             - name: structured_tree_model
                               type: group
-                              description: 'Structured tree outflow model (Olufsen et al., doi: 10.1152/ajpheart.1999.276.1.H257) for terminal units.'
+                              description: Structured tree outlet parameters.
                               required: false
                               specs:
                                 - type: all_of
@@ -53692,7 +53733,7 @@ sections:
                                             required: true
                                     - name: stiffness_function_id
                                       type: selection
-                                      description: "FUNCT ID defining the arterial stiffness $\\frac{Eh}{r}$ must be a VARFUNCTION with variable $r$."
+                                      description: "FUNCT ID defining $Eh/r$ as a VARFUNCTION in $r$."
                                       required: true
                                       choices:
                                         - name: constant
@@ -53783,6 +53824,42 @@ sections:
                                       description: "Duration of one cardiac cycle on which the structured tree impulse response is built. Defaults to the final time."
                                       required: false
                                       default: null
+                            - name: reflection_model
+                              type: group
+                              description: Reflection outlet parameters.
+                              required: false
+                              specs:
+                                - type: all_of
+                                  specs:
+                                    - name: reflection_factor
+                                      type: selection
+                                      description: "Reflection coefficient of the outgoing wave (0 is a free outflow, values in [-1, 1] are valid)."
+                                      required: true
+                                      choices:
+                                        - name: constant
+                                          spec:
+                                            name: constant
+                                            type: double
+                                            description: "Constant value for the field."
+                                            required: true
+                                        - name: from_file
+                                          spec:
+                                            name: from_file
+                                            type: path
+                                            description: "Path to a file containing the input field data."
+                                            required: true
+                                        - name: field_reference
+                                          spec:
+                                            name: field_reference
+                                            type: string
+                                            description: "Refer to a globally defined field by a name."
+                                            required: true
+                                        - name: from_mesh
+                                          spec:
+                                            name: from_mesh
+                                            type: string
+                                            description: "Refer to a field defined in the input mesh by a name."
+                                            required: true
 $references:
   "0":
     name: elements

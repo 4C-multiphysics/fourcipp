@@ -495,7 +495,7 @@
               "porofluid_elasticity_scatra_dynamic/monolithic",
               "porofluid_elasticity_scatra_dynamic/partitioned",
               "reduced_dimensional_lung",
-              "reduced_lung"
+              "reduced_lung_1d_pipe_flow"
             ]
           },
           {
