@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: 9786b648e98cfc0e1a294ab2a8137cee32b77e06
+  commit_hash: fc230c4d107378cb0fa0de149042b3e68290bdb6
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -33025,182 +33025,6 @@ sections:
                   - name: MAT
                     type: int
                     required: true
-                  - name: MAT_crystal_plasticity
-                    type: group
-                    description: ' Crystal plasticity '
-                    required: true
-                    specs:
-                      - type: all_of
-                        specs:
-                          - name: TOL
-                            type: double
-                            description: "tolerance for internal Newton iteration"
-                            required: true
-                          - name: YOUNG
-                            type: double
-                            description: "Young's modulus"
-                            required: true
-                          - name: NUE
-                            type: double
-                            description: "Poisson's ratio"
-                            required: true
-                          - name: DENS
-                            type: double
-                            description: "Mass density"
-                            required: true
-                          - name: LAT
-                            type: string
-                            description: "lattice type: FCC, BCC, HCP, D019 or L10"
-                            required: false
-                            default: "FCC"
-                          - name: CTOA
-                            type: double
-                            description: "c to a ratio of crystal unit cell"
-                            required: true
-                          - name: ABASE
-                            type: double
-                            description: "base length a of the crystal unit cell"
-                            required: true
-                          - name: NUMSLIPSYS
-                            type: int
-                            description: "number of slip systems"
-                            required: true
-                          - name: NUMSLIPSETS
-                            type: int
-                            description: "number of slip system sets"
-                            required: true
-                          - name: SLIPSETMEMBERS
-                            type: vector
-                            value_type:
-                              type: int
-                            description: "vector of NUMSLIPSYS indices ranging from 1 to NUMSLIPSETS that indicate to which set each slip system belongs"
-                            required: true
-                          - name: SLIPRATEEXP
-                            type: vector
-                            value_type:
-                              type: int
-                            description: "vector containing NUMSLIPSETS entries for the rate sensitivity exponent"
-                            required: true
-                          - name: GAMMADOTSLIPREF
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS entries for the reference slip shear rate"
-                            required: true
-                          - name: DISDENSINIT
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS entries for the initial dislocation density"
-                            required: true
-                          - name: DISGENCOEFF
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS entries for the dislocation generation coefficients"
-                            required: true
-                          - name: DISDYNRECCOEFF
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS entries for the coefficients for dynamic dislocation removal"
-                            required: true
-                          - name: TAUY0
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS entries for the lattice resistance to slip, e.g. the Peierls barrier"
-                            required: true
-                          - name: MFPSLIP
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS microstructural parameters that are relevant for Hall-Petch strengthening, e.g., grain size"
-                            required: true
-                          - name: SLIPHPCOEFF
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "vector containing NUMSLIPSETS entries for the Hall-Petch coefficients corresponding to the microstructural parameters given in MFPSLIP"
-                            required: true
-                          - name: SLIPBYTWIN
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMSLIPSETS entries for the work hardening coefficients by twinning on non-coplanar systems"
-                            required: false
-                            default: [0]
-                          - name: NUMTWINSYS
-                            type: int
-                            description: "(optional) number of twinning systems"
-                            required: false
-                            default: 0
-                          - name: NUMTWINSETS
-                            type: int
-                            description: "(optional) number of sets of twinning systems"
-                            required: false
-                            default: 0
-                          - name: TWINSETMEMBERS
-                            type: vector
-                            value_type:
-                              type: int
-                            description: "(optional) vector of NUMTWINSYS indices ranging from 1 to NUMTWINSETS that indicate to which set each slip system belongs"
-                            required: false
-                            default: [0]
-                          - name: TWINRATEEXP
-                            type: vector
-                            value_type:
-                              type: int
-                            description: "(optional) vector containing NUMTWINSETS entries for the rate sensitivity exponent"
-                            required: false
-                            default: [0]
-                          - name: GAMMADOTTWINREF
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMTWINSETS entries for the reference slip shear rate"
-                            required: false
-                            default: [0]
-                          - name: TAUT0
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMTWINSETS entries for the lattice resistance to twinning, e.g. the Peierls barrier"
-                            required: false
-                            default: [0]
-                          - name: MFPTWIN
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMTWINSETS microstructural parameters that are relevant for Hall-Petch strengthening of twins, e.g., grain size"
-                            required: false
-                            default: [0]
-                          - name: TWINHPCOEFF
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMTWINSETS entries for the Hall-Petch coefficients corresponding to the microstructural parameters given in MFPTWIN"
-                            required: false
-                            default: [0]
-                          - name: TWINBYSLIP
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMTWINSETS entries for the work hardening coefficients by slip"
-                            required: false
-                            default: [0]
-                          - name: TWINBYTWIN
-                            type: vector
-                            value_type:
-                              type: double
-                            description: "(optional) vector containing NUMTWINSETS entries for the work hardening coefficients by twins on non-coplanar systems"
-                            required: false
-                            default: [0]
-              - type: all_of
-                specs:
-                  - name: MAT
-                    type: int
-                    required: true
                   - name: MIX_GrowthRemodelMixtureRule
                     type: group
                     description: Mixture rule for growth/remodel homogenized constrained mixture models
@@ -38256,37 +38080,23 @@ sections:
                   - name: MAT
                     type: int
                     required: true
-                  - name: VISCO_CoupMyocard
+                  - name: ELAST_CoupNeoHooke
                     type: group
-                    description: Iso-rate viscous contribution of myocardial matrix
+                    description: compressible neo-Hooke material acc. to Holzapfel
                     required: true
                     specs:
                       - type: all_of
                         specs:
-                          - name: N
+                          - name: YOUNG
                             type: double
-                            description: "material parameter"
-                            required: true
-              - type: all_of
-                specs:
-                  - name: MAT
-                    type: int
-                    required: true
-                  - name: MAT_scatra_nl_stimulus
-                    type: group
-                    description: 'Helmholtz equation for non-local G&R stimulus: psi - lc^2 * laplace(psi) = (sigma-sigma_h)'
-                    required: true
-                    specs:
-                      - type: all_of
-                        specs:
-                          - name: CHAR_LENGTH_SQ
+                            description: "Young's modulus"
+                            required: false
+                            default: 0
+                          - name: NUE
                             type: double
-                            description: "Squared characteristic length scale lc for the Helmholtz equation"
-                            required: true
-                          - name: STRUCTURE_MAT_ID
-                            type: int
-                            description: "Material ID of the MixtureConstituentRemodelFiberSsi constituent that provides the local stimulus"
-                            required: true
+                            description: "Poisson's ratio"
+                            required: false
+                            default: 0
               - type: all_of
                 specs:
                   - name: MAT
@@ -39272,6 +39082,26 @@ sections:
                   - name: MAT
                     type: int
                     required: true
+                  - name: MAT_scatra_nl_stimulus
+                    type: group
+                    description: 'Helmholtz equation for non-local G&R stimulus: psi - lc^2 * laplace(psi) = (sigma-sigma_h)'
+                    required: true
+                    specs:
+                      - type: all_of
+                        specs:
+                          - name: CHAR_LENGTH_SQ
+                            type: double
+                            description: "Squared characteristic length scale lc for the Helmholtz equation"
+                            required: true
+                          - name: STRUCTURE_MAT_ID
+                            type: int
+                            description: "Material ID of the MixtureConstituentRemodelFiberSsi constituent that provides the local stimulus"
+                            required: true
+              - type: all_of
+                specs:
+                  - name: MAT
+                    type: int
+                    required: true
                   - name: MAT_scatra_multiscale
                     type: group
                     description: scalar transport material for multi-scale approach
@@ -39668,6 +39498,87 @@ sections:
                   - name: MAT
                     type: int
                     required: true
+                  - name: MAT_CNST_ART
+                    type: group
+                    description: artery with constant properties
+                    required: true
+                    specs:
+                      - type: all_of
+                        specs:
+                          - name: VISCOSITY
+                            type: double
+                            description: "viscosity (for CONSTANT viscosity law taken as blood viscosity, for BLOOD viscosity law taken as the viscosity of blood plasma)"
+                            required: true
+                          - name: DENS
+                            type: double
+                            description: "density of blood"
+                            required: true
+                          - name: YOUNG
+                            type: double
+                            description: "artery Youngs modulus of elasticity"
+                            required: true
+                          - name: NUE
+                            type: double
+                            description: "Poissons ratio of artery fiber"
+                            required: true
+                          - name: TH
+                            type: double
+                            description: "artery thickness"
+                            required: true
+                          - name: PEXT1
+                            type: double
+                            description: "artery fixed external pressure 1"
+                            required: true
+                          - name: PEXT2
+                            type: double
+                            description: "artery fixed external pressure 2"
+                            required: true
+                          - name: VISCOSITYLAW
+                            type: string
+                            description: "type of viscosity law, CONSTANT (default) or BLOOD"
+                            required: false
+                            default: "CONSTANT"
+                          - name: BLOOD_VISC_SCALE_DIAM_TO_MICRONS
+                            type: double
+                            description: "used to scale the diameter for blood viscosity law to microns if your problem is not given in microns, e.g., if you use mms, set this parameter to 1.0e3"
+                            required: false
+                            default: 1
+                          - name: VARYING_DIAMETERLAW
+                            type: string
+                            description: "type of variable diameter law, CONSTANT (default) or BY_FUNCTION"
+                            required: false
+                            default: "CONSTANT"
+                          - name: VARYING_DIAMETER_FUNCTION
+                            type: int
+                            description: "function for variable diameter law"
+                            required: false
+                            default: -1
+                          - name: COLLAPSE_THRESHOLD
+                            type: double
+                            description: "Collapse threshold for diameter (below this diameter element is assumed to be collapsed with zero diameter and is not evaluated)"
+                            required: false
+                            default: -1
+              - type: all_of
+                specs:
+                  - name: MAT
+                    type: int
+                    required: true
+                  - name: ELAST_CoupSimoPister
+                    type: group
+                    description: Simo-Pister type material
+                    required: true
+                    specs:
+                      - type: all_of
+                        specs:
+                          - name: MUE
+                            type: double
+                            description: "material constant"
+                            required: true
+              - type: all_of
+                specs:
+                  - name: MAT
+                    type: int
+                    required: true
                   - name: MAT_ConstraintMixture
                     type: group
                     description: growth and remodeling of arteries
@@ -39819,22 +39730,6 @@ sections:
                   - name: MAT
                     type: int
                     required: true
-                  - name: ELAST_CoupSimoPister
-                    type: group
-                    description: Simo-Pister type material
-                    required: true
-                    specs:
-                      - type: all_of
-                        specs:
-                          - name: MUE
-                            type: double
-                            description: "material constant"
-                            required: true
-              - type: all_of
-                specs:
-                  - name: MAT
-                    type: int
-                    required: true
                   - name: ELAST_CoupLogMixNeoHooke
                     type: group
                     description: mixed logarithmic neo-Hooke material
@@ -39878,93 +39773,6 @@ sections:
                             type: double
                             description: "material constant linear J"
                             required: true
-              - type: all_of
-                specs:
-                  - name: MAT
-                    type: int
-                    required: true
-                  - name: ELAST_CoupNeoHooke
-                    type: group
-                    description: compressible neo-Hooke material acc. to Holzapfel
-                    required: true
-                    specs:
-                      - type: all_of
-                        specs:
-                          - name: YOUNG
-                            type: double
-                            description: "Young's modulus"
-                            required: false
-                            default: 0
-                          - name: NUE
-                            type: double
-                            description: "Poisson's ratio"
-                            required: false
-                            default: 0
-              - type: all_of
-                specs:
-                  - name: MAT
-                    type: int
-                    required: true
-                  - name: MAT_CNST_ART
-                    type: group
-                    description: artery with constant properties
-                    required: true
-                    specs:
-                      - type: all_of
-                        specs:
-                          - name: VISCOSITY
-                            type: double
-                            description: "viscosity (for CONSTANT viscosity law taken as blood viscosity, for BLOOD viscosity law taken as the viscosity of blood plasma)"
-                            required: true
-                          - name: DENS
-                            type: double
-                            description: "density of blood"
-                            required: true
-                          - name: YOUNG
-                            type: double
-                            description: "artery Youngs modulus of elasticity"
-                            required: true
-                          - name: NUE
-                            type: double
-                            description: "Poissons ratio of artery fiber"
-                            required: true
-                          - name: TH
-                            type: double
-                            description: "artery thickness"
-                            required: true
-                          - name: PEXT1
-                            type: double
-                            description: "artery fixed external pressure 1"
-                            required: true
-                          - name: PEXT2
-                            type: double
-                            description: "artery fixed external pressure 2"
-                            required: true
-                          - name: VISCOSITYLAW
-                            type: string
-                            description: "type of viscosity law, CONSTANT (default) or BLOOD"
-                            required: false
-                            default: "CONSTANT"
-                          - name: BLOOD_VISC_SCALE_DIAM_TO_MICRONS
-                            type: double
-                            description: "used to scale the diameter for blood viscosity law to microns if your problem is not given in microns, e.g., if you use mms, set this parameter to 1.0e3"
-                            required: false
-                            default: 1
-                          - name: VARYING_DIAMETERLAW
-                            type: string
-                            description: "type of variable diameter law, CONSTANT (default) or BY_FUNCTION"
-                            required: false
-                            default: "CONSTANT"
-                          - name: VARYING_DIAMETER_FUNCTION
-                            type: int
-                            description: "function for variable diameter law"
-                            required: false
-                            default: -1
-                          - name: COLLAPSE_THRESHOLD
-                            type: double
-                            description: "Collapse threshold for diameter (below this diameter element is assumed to be collapsed with zero diameter and is not evaluated)"
-                            required: false
-                            default: -1
               - type: all_of
                 specs:
                   - name: MAT
@@ -41006,6 +40814,22 @@ sections:
                           - name: BETA
                             type: double
                             description: "'Anti-modulus'"
+                            required: true
+              - type: all_of
+                specs:
+                  - name: MAT
+                    type: int
+                    required: true
+                  - name: VISCO_CoupMyocard
+                    type: group
+                    description: Iso-rate viscous contribution of myocardial matrix
+                    required: true
+                    specs:
+                      - type: all_of
+                        specs:
+                          - name: N
+                            type: double
+                            description: "material parameter"
                             required: true
               - type: all_of
                 specs:
@@ -51978,6 +51802,74 @@ sections:
                                                           spec:
                                                             name: constant
                                                             type: double
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                            - name: external_pressure
+                                              type: group
+                                              description: External pressure on the airway wall.
+                                              required: false
+                                              specs:
+                                                - type: all_of
+                                                  specs:
+                                                    - name: type
+                                                      type: selection
+                                                      description: "Pressure acting on the outside of the airway wall: None, or FromBoundaryCondition to follow the boundary condition definition bc_id, evaluated at the airway as for a terminal unit at the same location."
+                                                      required: false
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: enum
+                                                            description: "Constant value for the field."
+                                                            required: true
+                                                            choices:
+                                                              - name: None
+                                                              - name: FromBoundaryCondition
+                                                        - name: from_file
+                                                          spec:
+                                                            name: from_file
+                                                            type: path
+                                                            description: "Path to a file containing the input field data."
+                                                            required: true
+                                                        - name: field_reference
+                                                          spec:
+                                                            name: field_reference
+                                                            type: string
+                                                            description: "Refer to a globally defined field by a name."
+                                                            required: true
+                                                        - name: from_mesh
+                                                          spec:
+                                                            name: from_mesh
+                                                            type: string
+                                                            description: "Refer to a field defined in the input mesh by a name."
+                                                            required: true
+                                                    - name: bc_id
+                                                      type: selection
+                                                      description: "Id of the pressure or volume-dependent pleural pressure boundary condition definition the external pressure follows. Only used where type is FromBoundaryCondition."
+                                                      required: false
+                                                      choices:
+                                                        - name: constant
+                                                          spec:
+                                                            name: constant
+                                                            type: int
                                                             description: "Constant value for the field."
                                                             required: true
                                                         - name: from_file

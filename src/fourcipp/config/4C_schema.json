@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: 9786b648e98cfc0e1a294ab2a8137cee32b77e06\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: fc230c4d107378cb0fa0de149042b3e68290bdb6\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -177164,297 +177164,6 @@
             ]
           },
           {
-            "title": "MAT_crystal_plasticity, MAT",
-            "description": "MAT_crystal_plasticity, MAT",
-            "type": "object",
-            "properties": {
-              "MAT": {
-                "title": "MAT (int)",
-                "description": "No description yet.",
-                "type": "integer"
-              },
-              "MAT_crystal_plasticity": {
-                "title": "MAT_crystal_plasticity (group)",
-                "description": " Crystal plasticity ",
-                "type": "object",
-                "properties": {
-                  "TOL": {
-                    "title": "TOL (double)",
-                    "description": "tolerance for internal Newton iteration",
-                    "type": "number"
-                  },
-                  "YOUNG": {
-                    "title": "YOUNG (double)",
-                    "description": "Young's modulus",
-                    "type": "number"
-                  },
-                  "NUE": {
-                    "title": "NUE (double)",
-                    "description": "Poisson's ratio",
-                    "type": "number"
-                  },
-                  "DENS": {
-                    "title": "DENS (double)",
-                    "description": "Mass density",
-                    "type": "number"
-                  },
-                  "LAT": {
-                    "title": "LAT (string)",
-                    "description": "lattice type: FCC, BCC, HCP, D019 or L10",
-                    "default": "FCC",
-                    "type": "string"
-                  },
-                  "CTOA": {
-                    "title": "CTOA (double)",
-                    "description": "c to a ratio of crystal unit cell",
-                    "type": "number"
-                  },
-                  "ABASE": {
-                    "title": "ABASE (double)",
-                    "description": "base length a of the crystal unit cell",
-                    "type": "number"
-                  },
-                  "NUMSLIPSYS": {
-                    "title": "NUMSLIPSYS (int)",
-                    "description": "number of slip systems",
-                    "type": "integer"
-                  },
-                  "NUMSLIPSETS": {
-                    "title": "NUMSLIPSETS (int)",
-                    "description": "number of slip system sets",
-                    "type": "integer"
-                  },
-                  "SLIPSETMEMBERS": {
-                    "title": "SLIPSETMEMBERS (vector)",
-                    "description": "vector of NUMSLIPSYS indices ranging from 1 to NUMSLIPSETS that indicate to which set each slip system belongs",
-                    "type": "array",
-                    "items": {
-                      "title": "int",
-                      "type": "integer"
-                    }
-                  },
-                  "SLIPRATEEXP": {
-                    "title": "SLIPRATEEXP (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the rate sensitivity exponent",
-                    "type": "array",
-                    "items": {
-                      "title": "int",
-                      "type": "integer"
-                    }
-                  },
-                  "GAMMADOTSLIPREF": {
-                    "title": "GAMMADOTSLIPREF (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the reference slip shear rate",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "DISDENSINIT": {
-                    "title": "DISDENSINIT (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the initial dislocation density",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "DISGENCOEFF": {
-                    "title": "DISGENCOEFF (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the dislocation generation coefficients",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "DISDYNRECCOEFF": {
-                    "title": "DISDYNRECCOEFF (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the coefficients for dynamic dislocation removal",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "TAUY0": {
-                    "title": "TAUY0 (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the lattice resistance to slip, e.g. the Peierls barrier",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "MFPSLIP": {
-                    "title": "MFPSLIP (vector)",
-                    "description": "vector containing NUMSLIPSETS microstructural parameters that are relevant for Hall-Petch strengthening, e.g., grain size",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "SLIPHPCOEFF": {
-                    "title": "SLIPHPCOEFF (vector)",
-                    "description": "vector containing NUMSLIPSETS entries for the Hall-Petch coefficients corresponding to the microstructural parameters given in MFPSLIP",
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "SLIPBYTWIN": {
-                    "title": "SLIPBYTWIN (vector)",
-                    "description": "(optional) vector containing NUMSLIPSETS entries for the work hardening coefficients by twinning on non-coplanar systems",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "NUMTWINSYS": {
-                    "title": "NUMTWINSYS (int)",
-                    "description": "(optional) number of twinning systems",
-                    "default": 0,
-                    "type": "integer"
-                  },
-                  "NUMTWINSETS": {
-                    "title": "NUMTWINSETS (int)",
-                    "description": "(optional) number of sets of twinning systems",
-                    "default": 0,
-                    "type": "integer"
-                  },
-                  "TWINSETMEMBERS": {
-                    "title": "TWINSETMEMBERS (vector)",
-                    "description": "(optional) vector of NUMTWINSYS indices ranging from 1 to NUMTWINSETS that indicate to which set each slip system belongs",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "int",
-                      "type": "integer"
-                    }
-                  },
-                  "TWINRATEEXP": {
-                    "title": "TWINRATEEXP (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS entries for the rate sensitivity exponent",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "int",
-                      "type": "integer"
-                    }
-                  },
-                  "GAMMADOTTWINREF": {
-                    "title": "GAMMADOTTWINREF (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS entries for the reference slip shear rate",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "TAUT0": {
-                    "title": "TAUT0 (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS entries for the lattice resistance to twinning, e.g. the Peierls barrier",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "MFPTWIN": {
-                    "title": "MFPTWIN (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS microstructural parameters that are relevant for Hall-Petch strengthening of twins, e.g., grain size",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "TWINHPCOEFF": {
-                    "title": "TWINHPCOEFF (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS entries for the Hall-Petch coefficients corresponding to the microstructural parameters given in MFPTWIN",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "TWINBYSLIP": {
-                    "title": "TWINBYSLIP (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS entries for the work hardening coefficients by slip",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  },
-                  "TWINBYTWIN": {
-                    "title": "TWINBYTWIN (vector)",
-                    "description": "(optional) vector containing NUMTWINSETS entries for the work hardening coefficients by twins on non-coplanar systems",
-                    "default": [
-                      0
-                    ],
-                    "type": "array",
-                    "items": {
-                      "title": "double",
-                      "type": "number"
-                    }
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "TOL",
-                  "YOUNG",
-                  "NUE",
-                  "DENS",
-                  "CTOA",
-                  "ABASE",
-                  "NUMSLIPSYS",
-                  "NUMSLIPSETS",
-                  "SLIPSETMEMBERS",
-                  "SLIPRATEEXP",
-                  "GAMMADOTSLIPREF",
-                  "DISDENSINIT",
-                  "DISGENCOEFF",
-                  "DISDYNRECCOEFF",
-                  "TAUY0",
-                  "MFPSLIP",
-                  "SLIPHPCOEFF"
-                ]
-              }
-            },
-            "additionalProperties": false,
-            "required": [
-              "MAT",
-              "MAT_crystal_plasticity"
-            ]
-          },
-          {
             "title": "MIX_GrowthRemodelMixtureRule, MAT",
             "description": "MIX_GrowthRemodelMixtureRule, MAT",
             "type": "object",
@@ -185878,8 +185587,8 @@
             ]
           },
           {
-            "title": "VISCO_CoupMyocard, MAT",
-            "description": "VISCO_CoupMyocard, MAT",
+            "title": "ELAST_CoupNeoHooke, MAT",
+            "description": "ELAST_CoupNeoHooke, MAT",
             "type": "object",
             "properties": {
               "MAT": {
@@ -185887,66 +185596,31 @@
                 "description": "No description yet.",
                 "type": "integer"
               },
-              "VISCO_CoupMyocard": {
-                "title": "VISCO_CoupMyocard (group)",
-                "description": "Iso-rate viscous contribution of myocardial matrix",
+              "ELAST_CoupNeoHooke": {
+                "title": "ELAST_CoupNeoHooke (group)",
+                "description": "compressible neo-Hooke material acc. to Holzapfel",
                 "type": "object",
                 "properties": {
-                  "N": {
-                    "title": "N (double)",
-                    "description": "material parameter",
-                    "type": "number"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "N"
-                ]
-              }
-            },
-            "additionalProperties": false,
-            "required": [
-              "MAT",
-              "VISCO_CoupMyocard"
-            ]
-          },
-          {
-            "title": "MAT_scatra_nl_stimulus, MAT",
-            "description": "MAT_scatra_nl_stimulus, MAT",
-            "type": "object",
-            "properties": {
-              "MAT": {
-                "title": "MAT (int)",
-                "description": "No description yet.",
-                "type": "integer"
-              },
-              "MAT_scatra_nl_stimulus": {
-                "title": "MAT_scatra_nl_stimulus (group)",
-                "description": "Helmholtz equation for non-local G&R stimulus: psi - lc^2 * laplace(psi) = (sigma-sigma_h)",
-                "type": "object",
-                "properties": {
-                  "CHAR_LENGTH_SQ": {
-                    "title": "CHAR_LENGTH_SQ (double)",
-                    "description": "Squared characteristic length scale lc for the Helmholtz equation",
+                  "YOUNG": {
+                    "title": "YOUNG (double)",
+                    "description": "Young's modulus",
+                    "default": 0,
                     "type": "number"
                   },
-                  "STRUCTURE_MAT_ID": {
-                    "title": "STRUCTURE_MAT_ID (int)",
-                    "description": "Material ID of the MixtureConstituentRemodelFiberSsi constituent that provides the local stimulus",
-                    "type": "integer"
+                  "NUE": {
+                    "title": "NUE (double)",
+                    "description": "Poisson's ratio",
+                    "default": 0,
+                    "type": "number"
                   }
                 },
-                "additionalProperties": false,
-                "required": [
-                  "CHAR_LENGTH_SQ",
-                  "STRUCTURE_MAT_ID"
-                ]
+                "additionalProperties": false
               }
             },
             "additionalProperties": false,
             "required": [
               "MAT",
-              "MAT_scatra_nl_stimulus"
+              "ELAST_CoupNeoHooke"
             ]
           },
           {
@@ -187450,6 +187124,45 @@
             ]
           },
           {
+            "title": "MAT_scatra_nl_stimulus, MAT",
+            "description": "MAT_scatra_nl_stimulus, MAT",
+            "type": "object",
+            "properties": {
+              "MAT": {
+                "title": "MAT (int)",
+                "description": "No description yet.",
+                "type": "integer"
+              },
+              "MAT_scatra_nl_stimulus": {
+                "title": "MAT_scatra_nl_stimulus (group)",
+                "description": "Helmholtz equation for non-local G&R stimulus: psi - lc^2 * laplace(psi) = (sigma-sigma_h)",
+                "type": "object",
+                "properties": {
+                  "CHAR_LENGTH_SQ": {
+                    "title": "CHAR_LENGTH_SQ (double)",
+                    "description": "Squared characteristic length scale lc for the Helmholtz equation",
+                    "type": "number"
+                  },
+                  "STRUCTURE_MAT_ID": {
+                    "title": "STRUCTURE_MAT_ID (int)",
+                    "description": "Material ID of the MixtureConstituentRemodelFiberSsi constituent that provides the local stimulus",
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "CHAR_LENGTH_SQ",
+                  "STRUCTURE_MAT_ID"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "MAT",
+              "MAT_scatra_nl_stimulus"
+            ]
+          },
+          {
             "title": "MAT_scatra_multiscale, MAT",
             "description": "MAT_scatra_multiscale, MAT",
             "type": "object",
@@ -187981,6 +187694,138 @@
             ]
           },
           {
+            "title": "MAT_CNST_ART, MAT",
+            "description": "MAT_CNST_ART, MAT",
+            "type": "object",
+            "properties": {
+              "MAT": {
+                "title": "MAT (int)",
+                "description": "No description yet.",
+                "type": "integer"
+              },
+              "MAT_CNST_ART": {
+                "title": "MAT_CNST_ART (group)",
+                "description": "artery with constant properties",
+                "type": "object",
+                "properties": {
+                  "VISCOSITY": {
+                    "title": "VISCOSITY (double)",
+                    "description": "viscosity (for CONSTANT viscosity law taken as blood viscosity, for BLOOD viscosity law taken as the viscosity of blood plasma)",
+                    "type": "number"
+                  },
+                  "DENS": {
+                    "title": "DENS (double)",
+                    "description": "density of blood",
+                    "type": "number"
+                  },
+                  "YOUNG": {
+                    "title": "YOUNG (double)",
+                    "description": "artery Youngs modulus of elasticity",
+                    "type": "number"
+                  },
+                  "NUE": {
+                    "title": "NUE (double)",
+                    "description": "Poissons ratio of artery fiber",
+                    "type": "number"
+                  },
+                  "TH": {
+                    "title": "TH (double)",
+                    "description": "artery thickness",
+                    "type": "number"
+                  },
+                  "PEXT1": {
+                    "title": "PEXT1 (double)",
+                    "description": "artery fixed external pressure 1",
+                    "type": "number"
+                  },
+                  "PEXT2": {
+                    "title": "PEXT2 (double)",
+                    "description": "artery fixed external pressure 2",
+                    "type": "number"
+                  },
+                  "VISCOSITYLAW": {
+                    "title": "VISCOSITYLAW (string)",
+                    "description": "type of viscosity law, CONSTANT (default) or BLOOD",
+                    "default": "CONSTANT",
+                    "type": "string"
+                  },
+                  "BLOOD_VISC_SCALE_DIAM_TO_MICRONS": {
+                    "title": "BLOOD_VISC_SCALE_DIAM_TO_MICRONS (double)",
+                    "description": "used to scale the diameter for blood viscosity law to microns if your problem is not given in microns, e.g., if you use mms, set this parameter to 1.0e3",
+                    "default": 1,
+                    "type": "number"
+                  },
+                  "VARYING_DIAMETERLAW": {
+                    "title": "VARYING_DIAMETERLAW (string)",
+                    "description": "type of variable diameter law, CONSTANT (default) or BY_FUNCTION",
+                    "default": "CONSTANT",
+                    "type": "string"
+                  },
+                  "VARYING_DIAMETER_FUNCTION": {
+                    "title": "VARYING_DIAMETER_FUNCTION (int)",
+                    "description": "function for variable diameter law",
+                    "default": -1,
+                    "type": "integer"
+                  },
+                  "COLLAPSE_THRESHOLD": {
+                    "title": "COLLAPSE_THRESHOLD (double)",
+                    "description": "Collapse threshold for diameter (below this diameter element is assumed to be collapsed with zero diameter and is not evaluated)",
+                    "default": -1,
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "VISCOSITY",
+                  "DENS",
+                  "YOUNG",
+                  "NUE",
+                  "TH",
+                  "PEXT1",
+                  "PEXT2"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "MAT",
+              "MAT_CNST_ART"
+            ]
+          },
+          {
+            "title": "ELAST_CoupSimoPister, MAT",
+            "description": "ELAST_CoupSimoPister, MAT",
+            "type": "object",
+            "properties": {
+              "MAT": {
+                "title": "MAT (int)",
+                "description": "No description yet.",
+                "type": "integer"
+              },
+              "ELAST_CoupSimoPister": {
+                "title": "ELAST_CoupSimoPister (group)",
+                "description": "Simo-Pister type material",
+                "type": "object",
+                "properties": {
+                  "MUE": {
+                    "title": "MUE (double)",
+                    "description": "material constant",
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "MUE"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "MAT",
+              "ELAST_CoupSimoPister"
+            ]
+          },
+          {
             "title": "MAT_ConstraintMixture, MAT",
             "description": "MAT_ConstraintMixture, MAT",
             "type": "object",
@@ -188214,39 +188059,6 @@
             ]
           },
           {
-            "title": "ELAST_CoupSimoPister, MAT",
-            "description": "ELAST_CoupSimoPister, MAT",
-            "type": "object",
-            "properties": {
-              "MAT": {
-                "title": "MAT (int)",
-                "description": "No description yet.",
-                "type": "integer"
-              },
-              "ELAST_CoupSimoPister": {
-                "title": "ELAST_CoupSimoPister (group)",
-                "description": "Simo-Pister type material",
-                "type": "object",
-                "properties": {
-                  "MUE": {
-                    "title": "MUE (double)",
-                    "description": "material constant",
-                    "type": "number"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "MUE"
-                ]
-              }
-            },
-            "additionalProperties": false,
-            "required": [
-              "MAT",
-              "ELAST_CoupSimoPister"
-            ]
-          },
-          {
             "title": "ELAST_CoupLogMixNeoHooke, MAT",
             "description": "ELAST_CoupLogMixNeoHooke, MAT",
             "type": "object",
@@ -188334,142 +188146,6 @@
             "required": [
               "MAT",
               "ELAST_CoupExpPol"
-            ]
-          },
-          {
-            "title": "ELAST_CoupNeoHooke, MAT",
-            "description": "ELAST_CoupNeoHooke, MAT",
-            "type": "object",
-            "properties": {
-              "MAT": {
-                "title": "MAT (int)",
-                "description": "No description yet.",
-                "type": "integer"
-              },
-              "ELAST_CoupNeoHooke": {
-                "title": "ELAST_CoupNeoHooke (group)",
-                "description": "compressible neo-Hooke material acc. to Holzapfel",
-                "type": "object",
-                "properties": {
-                  "YOUNG": {
-                    "title": "YOUNG (double)",
-                    "description": "Young's modulus",
-                    "default": 0,
-                    "type": "number"
-                  },
-                  "NUE": {
-                    "title": "NUE (double)",
-                    "description": "Poisson's ratio",
-                    "default": 0,
-                    "type": "number"
-                  }
-                },
-                "additionalProperties": false
-              }
-            },
-            "additionalProperties": false,
-            "required": [
-              "MAT",
-              "ELAST_CoupNeoHooke"
-            ]
-          },
-          {
-            "title": "MAT_CNST_ART, MAT",
-            "description": "MAT_CNST_ART, MAT",
-            "type": "object",
-            "properties": {
-              "MAT": {
-                "title": "MAT (int)",
-                "description": "No description yet.",
-                "type": "integer"
-              },
-              "MAT_CNST_ART": {
-                "title": "MAT_CNST_ART (group)",
-                "description": "artery with constant properties",
-                "type": "object",
-                "properties": {
-                  "VISCOSITY": {
-                    "title": "VISCOSITY (double)",
-                    "description": "viscosity (for CONSTANT viscosity law taken as blood viscosity, for BLOOD viscosity law taken as the viscosity of blood plasma)",
-                    "type": "number"
-                  },
-                  "DENS": {
-                    "title": "DENS (double)",
-                    "description": "density of blood",
-                    "type": "number"
-                  },
-                  "YOUNG": {
-                    "title": "YOUNG (double)",
-                    "description": "artery Youngs modulus of elasticity",
-                    "type": "number"
-                  },
-                  "NUE": {
-                    "title": "NUE (double)",
-                    "description": "Poissons ratio of artery fiber",
-                    "type": "number"
-                  },
-                  "TH": {
-                    "title": "TH (double)",
-                    "description": "artery thickness",
-                    "type": "number"
-                  },
-                  "PEXT1": {
-                    "title": "PEXT1 (double)",
-                    "description": "artery fixed external pressure 1",
-                    "type": "number"
-                  },
-                  "PEXT2": {
-                    "title": "PEXT2 (double)",
-                    "description": "artery fixed external pressure 2",
-                    "type": "number"
-                  },
-                  "VISCOSITYLAW": {
-                    "title": "VISCOSITYLAW (string)",
-                    "description": "type of viscosity law, CONSTANT (default) or BLOOD",
-                    "default": "CONSTANT",
-                    "type": "string"
-                  },
-                  "BLOOD_VISC_SCALE_DIAM_TO_MICRONS": {
-                    "title": "BLOOD_VISC_SCALE_DIAM_TO_MICRONS (double)",
-                    "description": "used to scale the diameter for blood viscosity law to microns if your problem is not given in microns, e.g., if you use mms, set this parameter to 1.0e3",
-                    "default": 1,
-                    "type": "number"
-                  },
-                  "VARYING_DIAMETERLAW": {
-                    "title": "VARYING_DIAMETERLAW (string)",
-                    "description": "type of variable diameter law, CONSTANT (default) or BY_FUNCTION",
-                    "default": "CONSTANT",
-                    "type": "string"
-                  },
-                  "VARYING_DIAMETER_FUNCTION": {
-                    "title": "VARYING_DIAMETER_FUNCTION (int)",
-                    "description": "function for variable diameter law",
-                    "default": -1,
-                    "type": "integer"
-                  },
-                  "COLLAPSE_THRESHOLD": {
-                    "title": "COLLAPSE_THRESHOLD (double)",
-                    "description": "Collapse threshold for diameter (below this diameter element is assumed to be collapsed with zero diameter and is not evaluated)",
-                    "default": -1,
-                    "type": "number"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "VISCOSITY",
-                  "DENS",
-                  "YOUNG",
-                  "NUE",
-                  "TH",
-                  "PEXT1",
-                  "PEXT2"
-                ]
-              }
-            },
-            "additionalProperties": false,
-            "required": [
-              "MAT",
-              "MAT_CNST_ART"
             ]
           },
           {
@@ -190220,6 +189896,39 @@
             "required": [
               "MAT",
               "ELAST_IsoVarga"
+            ]
+          },
+          {
+            "title": "VISCO_CoupMyocard, MAT",
+            "description": "VISCO_CoupMyocard, MAT",
+            "type": "object",
+            "properties": {
+              "MAT": {
+                "title": "MAT (int)",
+                "description": "No description yet.",
+                "type": "integer"
+              },
+              "VISCO_CoupMyocard": {
+                "title": "VISCO_CoupMyocard (group)",
+                "description": "Iso-rate viscous contribution of myocardial matrix",
+                "type": "object",
+                "properties": {
+                  "N": {
+                    "title": "N (double)",
+                    "description": "material parameter",
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "N"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "MAT",
+              "VISCO_CoupMyocard"
             ]
           },
           {
@@ -382017,6 +381726,160 @@
                             "viscous_time_constant",
                             "viscous_phase_shift"
                           ]
+                        },
+                        "external_pressure": {
+                          "title": "external_pressure (group)",
+                          "description": "External pressure on the airway wall.",
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "title": "type (selection)",
+                              "description": "Pressure acting on the outside of the airway wall: None, or FromBoundaryCondition to follow the boundary condition definition bc_id, evaluated at the airway as for a terminal unit at the same location.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (enum)",
+                                      "description": "Constant value for the field.",
+                                      "type": "string",
+                                      "enum": [
+                                        "None",
+                                        "FromBoundaryCondition"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            },
+                            "bc_id": {
+                              "title": "bc_id (selection)",
+                              "description": "Id of the pressure or volume-dependent pleural pressure boundary condition definition the external pressure follows. Only used where type is FromBoundaryCondition.",
+                              "type": "object",
+                              "oneOf": [
+                                {
+                                  "title": "constant",
+                                  "description": "Constant value for the field.",
+                                  "type": "object",
+                                  "properties": {
+                                    "constant": {
+                                      "title": "constant (int)",
+                                      "description": "Constant value for the field.",
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "constant"
+                                  ]
+                                },
+                                {
+                                  "title": "from_file",
+                                  "description": "Path to a file containing the input field data.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_file": {
+                                      "title": "from_file (path)",
+                                      "description": "Path to a file containing the input field data.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_file"
+                                  ]
+                                },
+                                {
+                                  "title": "field_reference",
+                                  "description": "Refer to a globally defined field by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "field_reference": {
+                                      "title": "field_reference (string)",
+                                      "description": "Refer to a globally defined field by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "field_reference"
+                                  ]
+                                },
+                                {
+                                  "title": "from_mesh",
+                                  "description": "Refer to a field defined in the input mesh by a name.",
+                                  "type": "object",
+                                  "properties": {
+                                    "from_mesh": {
+                                      "title": "from_mesh (string)",
+                                      "description": "Refer to a field defined in the input mesh by a name.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "from_mesh"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false
                         }
                       },
                       "additionalProperties": false
@@ -388396,5 +388259,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "9786b648e98cfc0e1a294ab2a8137cee32b77e06"
+  "$id": "fc230c4d107378cb0fa0de149042b3e68290bdb6"
 }
