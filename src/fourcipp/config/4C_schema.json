@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: fc230c4d107378cb0fa0de149042b3e68290bdb6\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: c32040cd5608316f66e242e17eaf6a33ef5fb61a\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -140863,6 +140863,12 @@
         "STRESS_STRAIN": {
           "title": "STRESS_STRAIN (bool)",
           "description": "Write element stress and / or strain  data. The type of stress / strain has to be selected in the --IO input section",
+          "default": false,
+          "type": "boolean"
+        },
+        "STRESS_STRAIN_GP_VOLUME_WEIGHTED": {
+          "title": "STRESS_STRAIN_GP_VOLUME_WEIGHTED (bool)",
+          "description": "Additionally write the element stress and / or strain as the average of the Gauss point values weighted with the volume of each Gauss point, together with the element volume in the reference and in the current configuration. Requires STRESS_STRAIN and is only supported for SOLID elements.",
           "default": false,
           "type": "boolean"
         },
@@ -388259,5 +388265,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "fc230c4d107378cb0fa0de149042b3e68290bdb6"
+  "$id": "c32040cd5608316f66e242e17eaf6a33ef5fb61a"
 }

@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: fc230c4d107378cb0fa0de149042b3e68290bdb6
+  commit_hash: c32040cd5608316f66e242e17eaf6a33ef5fb61a
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -32295,6 +32295,11 @@ sections:
             - name: STRESS_STRAIN
               type: bool
               description: "Write element stress and / or strain  data. The type of stress / strain has to be selected in the --IO input section"
+              required: false
+              default: false
+            - name: STRESS_STRAIN_GP_VOLUME_WEIGHTED
+              type: bool
+              description: "Additionally write the element stress and / or strain as the average of the Gauss point values weighted with the volume of each Gauss point, together with the element volume in the reference and in the current configuration. Requires STRESS_STRAIN and is only supported for SOLID elements."
               required: false
               default: false
             - name: GAUSS_POINT_DATA_OUTPUT_TYPE
