@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: c32040cd5608316f66e242e17eaf6a33ef5fb61a\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: 88c4c085e65b6133029c042c09dfecf8d34603e6\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -74299,7 +74299,9 @@
           "title": "PENALTY_PARAM (double)",
           "description": "Value of the penalty parameter",
           "default": 100000.0,
-          "type": "number"
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1.7976931348623157e+308
         }
       },
       "additionalProperties": false,
@@ -388265,5 +388267,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "c32040cd5608316f66e242e17eaf6a33ef5fb61a"
+  "$id": "88c4c085e65b6133029c042c09dfecf8d34603e6"
 }

@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: c32040cd5608316f66e242e17eaf6a33ef5fb61a
+  commit_hash: 88c4c085e65b6133029c042c09dfecf8d34603e6
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -11381,6 +11381,12 @@ sections:
               description: "Value of the penalty parameter"
               required: false
               default: 1e+05
+              validator:
+                range:
+                  minimum: 0
+                  maximum: 1.7976931348623157e+308
+                  minimum_exclusive: true
+                  maximum_exclusive: false
     - name: CONSTRAINT/EMBEDDED MESH COUPLING
       type: group
       required: false
