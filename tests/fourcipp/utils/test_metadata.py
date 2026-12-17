@@ -99,6 +99,7 @@ def test_enum():
     enum = Enum(name="enum_name", choices=choices)
     assert enum.name == "enum_name"
     assert enum.choices == choices
+    assert enum.choices_description == [None, None, None]
     assert not check_if_set(enum.default)
     assert not check_if_set(enum.description)
     assert enum.validator is None
@@ -124,6 +125,39 @@ def test_enum_from_4C_metadata():
     assert enum.validator is None
     assert not enum.required
     assert not enum.noneable
+
+
+@pytest.mark.parametrize(
+    "noneable,expected_description",
+    [
+        (False, ["first choice", "second choice"]),
+        (True, ["first choice", "second choice", None]),
+    ],
+)
+def test_enum_choices_description_from_4C_metadata(noneable, expected_description):
+    """Test that the descriptions of the choices are preserved."""
+    metadata_dict = {
+        "name": "enum_name",
+        "type": "enum",
+        "noneable": noneable,
+        "choices": [
+            {"name": "choice_1", "description": "first choice"},
+            {"name": "choice_2", "description": "second choice"},
+        ],
+    }
+    enum = Enum.from_4C_metadata(metadata_dict)
+    assert enum.choices_description == expected_description
+    assert len(enum.choices) == len(enum.choices_description)
+
+
+def test_enum_invalid_number_of_choices_descriptions():
+    """Test mismatch between number of choices and descriptions."""
+    with pytest.raises(ValueError, match="Number of descriptions"):
+        Enum(
+            name="enum_name",
+            choices=["choice_1", "choice_2"],
+            choices_description=["first choice"],
+        )
 
 
 def test_enum_invalid_default_choice():
