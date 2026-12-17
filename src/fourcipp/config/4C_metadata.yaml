@@ -1,5 +1,5 @@
 metadata:
-  commit_hash: 647b043884fe54a5e1423d4e6a32294b43945cd2
+  commit_hash: 0f8f1bb95480ca72d0f10339ee9336184a5d4a8e
   version: 2026.4.0-dev
   description_section_name: TITLE
 legacy_element_specs:
@@ -48019,14 +48019,18 @@ sections:
                 - name: "Rms"
             - name: DIVERCONT
               type: enum
-              description: "Action to be taken in case the nonlinear solver does not converge. If `adapt_step`, the time-step size is adapted according to the `time_step_control` settings. `ignore` ignores the non-convergence and continues anyway."
+              description: "Action to be taken in case the nonlinear solver does not converge."
               required: false
               default: stop
               choices:
                 - name: stop
+                  description: "Abort the simulation."
                 - name: ignore
+                  description: "Ignore the non-convergence and continue anyway."
                 - name: adapt_step
+                  description: "Adapt the time-step size according to the `time_step_control` settings."
                 - name: adapt_penaltycontact
+                  description: "Slightly adapt the penalty contact parameter and retry the step. Only supported by the old solid time integration."
             - name: ALLOW_MATERIAL_TIME_STEP_REDUCTION
               type: bool
               description: "Reduce the time-step size according to the time_step_control settings when a material requests step reduction during evaluation"

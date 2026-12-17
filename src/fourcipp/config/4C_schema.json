@@ -1,5 +1,5 @@
 {
-  "description": "Schema for 4C\nCommit hash: 647b043884fe54a5e1423d4e6a32294b43945cd2\nVersion: 2026.4.0-dev",
+  "description": "Schema for 4C\nCommit hash: 0f8f1bb95480ca72d0f10339ee9336184a5d4a8e\nVersion: 2026.4.0-dev",
   "type": "object",
   "properties": {
     "ALE DOMAIN": {
@@ -18843,6 +18843,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -54418,6 +54425,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -122138,6 +122152,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -160269,6 +160290,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -212115,6 +212143,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -235125,8 +235160,14 @@
         },
         "DIVERCONT": {
           "title": "DIVERCONT (enum)",
-          "description": "Action to be taken in case the nonlinear solver does not converge. If `adapt_step`, the time-step size is adapted according to the `time_step_control` settings. `ignore` ignores the non-convergence and continues anyway.",
+          "description": "Action to be taken in case the nonlinear solver does not converge.",
           "default": "stop",
+          "enumDescriptions": [
+            "Abort the simulation.",
+            "Ignore the non-convergence and continue anyway.",
+            "Adapt the time-step size according to the `time_step_control` settings.",
+            "Slightly adapt the penalty contact parameter and retry the step. Only supported by the old solid time integration."
+          ],
           "type": "string",
           "enum": [
             "stop",
@@ -254359,6 +254400,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -290310,6 +290358,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -325808,6 +325863,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -361566,6 +361628,13 @@
           "title": "SHOW_INFO (enum)",
           "description": "Choose verbosity of reporting element, node and set info for the external mesh file after reading.",
           "default": "none",
+          "enumDescriptions": [
+            "no output",
+            "output of summary for blocks and sets",
+            "output of summary for each block and set",
+            "detailed output for each block and set",
+            "detailed output, even for nodes and element connectivities"
+          ],
           "type": "string",
           "enum": [
             "none",
@@ -379707,6 +379776,10 @@
                       "basis": {
                         "title": "basis (enum)",
                         "description": "The basis on which the field data is defined.",
+                        "enumDescriptions": [
+                          "Field data is defined on the cells",
+                          "Field data is defined on the points"
+                        ],
                         "type": "string",
                         "enum": [
                           "cells",
@@ -388267,5 +388340,5 @@
     "PROBLEM TYPE"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "647b043884fe54a5e1423d4e6a32294b43945cd2"
+  "$id": "0f8f1bb95480ca72d0f10339ee9336184a5d4a8e"
 }
